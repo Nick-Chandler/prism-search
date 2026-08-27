@@ -4,7 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-A tool to help users find new content creators fitting their content preferences through content-aware searches using social media APIs and LLMs.
+A tool to help users find new content creators fitting their content preferences through content-aware searches using social media APIs and LLMs. Youtube is the first platform but we may expand to others later
+
+The goal is to gather core information about creator (channel description, video titles, comments, etc. This is NOT an exhaustive list and there WILL be more). This data will eventually feed it into an LLM that will try to understand the "essence" and the "vibe" of the channel and "distill" it. We will store this distilled information for each creator and implement a search functionality to match users to creators they might be interested in
 
 Currently this repo only contains the YouTube Data API v3 fetching layer (`feature/yt-api` branch, in `yt_api/`); no search/LLM logic exists yet.
 
