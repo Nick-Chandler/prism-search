@@ -101,4 +101,4 @@ if __name__ == "__main__":
 
     ids = ["kMEglQEiR5A"]
 
-    _ = get_videos(ids, os.environ["YOUTUBE_API_KEY"])
+    get_videos(ids, os.environ["YOUTUBE_API_KEY"])

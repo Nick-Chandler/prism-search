@@ -10,11 +10,22 @@ Currently this repo only contains the YouTube Data API v3 fetching layer (`featu
 
 ## Commands
 
-There is no build step, dependency manifest, or test suite yet — scripts are run directly.
+There is no build step or test suite yet — scripts are run directly.
 
+- Install dependencies: `pip install -r requirements.txt`
 - Run a fetcher/script: `python get_videos.py`, `python get_channels.py`, `python test.py`
 - All fetches require `YOUTUBE_API_KEY` set in the environment (read via `os.environ["YOUTUBE_API_KEY"]`)
 - Type checking: basedpyright, configured in `pyproject.toml` (`reportUnusedCallResult` disabled)
+
+`scripts/` is for mostly one-off/throwaway scripts — not part of the `get_videos.py`/`get_channels.py` fetcher pattern below.
+
+## YouTube Data API v3 reference
+
+- Overview / all resources: https://developers.google.com/youtube/v3/docs
+- Videos: https://developers.google.com/youtube/v3/docs/videos/list
+- Channels: https://developers.google.com/youtube/v3/docs/channels/list
+- Video categories: https://developers.google.com/youtube/v3/docs/videoCategories/list
+- Comment threads: https://developers.google.com/youtube/v3/docs/commentThreads/list
 
 ## Architecture
 
