@@ -1,9 +1,9 @@
 import os
 import time
 
-from get_channels import get_channels
-from get_comments import get_comment_threads
-from get_videos import get_videos
+from yt_api.channels import get_channels
+from yt_api.comments import get_comment_threads
+from yt_api.videos import get_videos
 
 video_ids = ["p_9cWFJlcZw","kMEglQEiR5A","pVzaHgW0z-k"]
 channel_handles = ["@Agent00","@Sayakas_Digital_Attic"]

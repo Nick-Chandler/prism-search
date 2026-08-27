@@ -1,6 +1,414 @@
 [
   {
     "kind": "youtube#commentThread",
+    "etag": "iyMqRmoWa4orYckrvJOTfsTqPqI",
+    "id": "UgxylSb15sl3h1AkZyl4AaABAg",
+    "snippet": {
+      "channelId": "UCh2aTKSbIyxpnOsbHsmV-ig",
+      "videoId": "UIQihYRKbws",
+      "topLevelComment": {
+        "kind": "youtube#comment",
+        "etag": "85Sz6wF9TtkWsDk3q78uZteIfyY",
+        "id": "UgxylSb15sl3h1AkZyl4AaABAg",
+        "snippet": {
+          "channelId": "UCh2aTKSbIyxpnOsbHsmV-ig",
+          "videoId": "UIQihYRKbws",
+          "textDisplay": "Any man would&#39;ve folded.",
+          "textOriginal": "Any man would've folded.",
+          "authorDisplayName": "@UnrulyDemz",
+          "authorProfileImageUrl": "https://yt3.ggpht.com/lAScwe2DVL7AvA1kPdQKAqLFFlQKmRQyzjcMDvF4jlEuEEuO7UnjcvD9sR9T738c-fj_N_mOJxs=s48-c-k-c0x00ffffff-no-rj",
+          "authorChannelUrl": "http://www.youtube.com/@UnrulyDemz",
+          "authorChannelId": {
+            "value": "UCgo5qQ6fMjJCDXz6CugAf7Q"
+          },
+          "canRate": true,
+          "viewerRating": "none",
+          "likeCount": 0,
+          "publishedAt": "2026-08-27T17:00:55Z",
+          "updatedAt": "2026-08-27T17:00:55Z"
+        }
+      },
+      "canReply": true,
+      "totalReplyCount": 0,
+      "isPublic": true
+    }
+  },
+  {
+    "kind": "youtube#commentThread",
+    "etag": "-AJoD1_5Dw51jgR8QkJCbkxPE2k",
+    "id": "Ugyhl0DD4P6iBBpNQht4AaABAg",
+    "snippet": {
+      "channelId": "UCh2aTKSbIyxpnOsbHsmV-ig",
+      "videoId": "p_9cWFJlcZw",
+      "topLevelComment": {
+        "kind": "youtube#comment",
+        "etag": "ylQrwN2b9IuDcoX6ktINIfKAcrI",
+        "id": "Ugyhl0DD4P6iBBpNQht4AaABAg",
+        "snippet": {
+          "channelId": "UCh2aTKSbIyxpnOsbHsmV-ig",
+          "videoId": "p_9cWFJlcZw",
+          "textDisplay": "is he going to continue it?",
+          "textOriginal": "is he going to continue it?",
+          "authorDisplayName": "@xoarse",
+          "authorProfileImageUrl": "https://yt3.ggpht.com/R9Ce8speKDzkZaewI5XW7spByFwe2Ns_YEbZzoT2vBZG_tbJD5_643n09tZyJOv-q9rOkB3y0A=s48-c-k-c0x00ffffff-no-rj",
+          "authorChannelUrl": "http://www.youtube.com/@xoarse",
+          "authorChannelId": {
+            "value": "UCf0_YZZkX0cDnzpdmEPQIuQ"
+          },
+          "canRate": true,
+          "viewerRating": "none",
+          "likeCount": 0,
+          "publishedAt": "2026-08-27T16:51:01Z",
+          "updatedAt": "2026-08-27T16:51:01Z"
+        }
+      },
+      "canReply": true,
+      "totalReplyCount": 0,
+      "isPublic": true
+    }
+  },
+  {
+    "kind": "youtube#commentThread",
+    "etag": "YogxqTfRlVYQDzzfCjQZqy_0QoM",
+    "id": "UgxWSjTbRATcu_HfN854AaABAg",
+    "snippet": {
+      "channelId": "UCh2aTKSbIyxpnOsbHsmV-ig",
+      "videoId": "DZwF4tZQ4Uo",
+      "topLevelComment": {
+        "kind": "youtube#comment",
+        "etag": "DcY7KArQfSIKYzgnKbd3XCqXsec",
+        "id": "UgxWSjTbRATcu_HfN854AaABAg",
+        "snippet": {
+          "channelId": "UCh2aTKSbIyxpnOsbHsmV-ig",
+          "videoId": "DZwF4tZQ4Uo",
+          "textDisplay": "vucic is the worst president",
+          "textOriginal": "vucic is the worst president",
+          "authorDisplayName": "@IlijaMihajlovic-w8g",
+          "authorProfileImageUrl": "https://yt3.ggpht.com/ytc/AIdro_l5CrsC1kn-RyGQsQgeEZrH6AXv-N_Q1WCSOuaTAHy6bXqruU3cI4TdyFKMSlgV-7ED_w=s48-c-k-c0x00ffffff-no-rj",
+          "authorChannelUrl": "http://www.youtube.com/@IlijaMihajlovic-w8g",
+          "authorChannelId": {
+            "value": "UCzqmYjgdWdWRranQIylDrGg"
+          },
+          "canRate": true,
+          "viewerRating": "none",
+          "likeCount": 0,
+          "publishedAt": "2026-08-27T16:38:06Z",
+          "updatedAt": "2026-08-27T16:38:06Z"
+        }
+      },
+      "canReply": true,
+      "totalReplyCount": 0,
+      "isPublic": true
+    }
+  },
+  {
+    "kind": "youtube#commentThread",
+    "etag": "ewoT6-tNcBOG16PpGN4ywaOsf-g",
+    "id": "Ugx-R5G7qsN0iMbPDDV4AaABAg",
+    "snippet": {
+      "channelId": "UCh2aTKSbIyxpnOsbHsmV-ig",
+      "videoId": "9oS4VuLdprU",
+      "topLevelComment": {
+        "kind": "youtube#comment",
+        "etag": "TVIqwrJQRl4Ywl4BR4Y0UvNzx1I",
+        "id": "Ugx-R5G7qsN0iMbPDDV4AaABAg",
+        "snippet": {
+          "channelId": "UCh2aTKSbIyxpnOsbHsmV-ig",
+          "videoId": "9oS4VuLdprU",
+          "textDisplay": "make these vids into a playlist &quot;Duke the Rizzler&quot; lmao",
+          "textOriginal": "make these vids into a playlist \"Duke the Rizzler\" lmao",
+          "authorDisplayName": "@luvzzzz246",
+          "authorProfileImageUrl": "https://yt3.ggpht.com/ZxwwJg4K1KWJONPRjv2fpzz0YfX9RA2ob8flDHTbON29rPCpcRRUZu8vTYaR-64ohxUMB6Su-Q=s48-c-k-c0x00ffffff-no-rj",
+          "authorChannelUrl": "http://www.youtube.com/@luvzzzz246",
+          "authorChannelId": {
+            "value": "UCwIJH8gAhKqqDaVxfdDkF0w"
+          },
+          "canRate": true,
+          "viewerRating": "none",
+          "likeCount": 0,
+          "publishedAt": "2026-08-27T16:35:06Z",
+          "updatedAt": "2026-08-27T16:35:06Z"
+        }
+      },
+      "canReply": true,
+      "totalReplyCount": 0,
+      "isPublic": true
+    }
+  },
+  {
+    "kind": "youtube#commentThread",
+    "etag": "JEVdwlQDOF1kLqCUZisrpiS5iJM",
+    "id": "UgzAwVtYJq_K-UguAex4AaABAg",
+    "snippet": {
+      "channelId": "UCh2aTKSbIyxpnOsbHsmV-ig",
+      "videoId": "yJ2uR5Y1n_M",
+      "topLevelComment": {
+        "kind": "youtube#comment",
+        "etag": "VckCsABtJhj5tOlwsSxHzKNH4Xg",
+        "id": "UgzAwVtYJq_K-UguAex4AaABAg",
+        "snippet": {
+          "channelId": "UCh2aTKSbIyxpnOsbHsmV-ig",
+          "videoId": "yJ2uR5Y1n_M",
+          "textDisplay": "<a href=\"https://www.youtube.com/watch?v=yJ2uR5Y1n_M&amp;t=14\">0:14</a> yeah he at least has 5 switches in his backpack",
+          "textOriginal": "0:14 yeah he at least has 5 switches in his backpack",
+          "authorDisplayName": "@1xbambam",
+          "authorProfileImageUrl": "https://yt3.ggpht.com/wYCoMGKMC1t5Jz81O3QiSMFpf9A8QdIwrwMDyACmRUrtV3W5ANVQvkusxVDKySsQ7p9aUGv5RjM=s48-c-k-c0x00ffffff-no-rj",
+          "authorChannelUrl": "http://www.youtube.com/@1xbambam",
+          "authorChannelId": {
+            "value": "UC5c5v-ApQBFff9t3ChgWNNQ"
+          },
+          "canRate": true,
+          "viewerRating": "none",
+          "likeCount": 0,
+          "publishedAt": "2026-08-27T16:17:32Z",
+          "updatedAt": "2026-08-27T16:17:32Z"
+        }
+      },
+      "canReply": true,
+      "totalReplyCount": 0,
+      "isPublic": true
+    }
+  },
+  {
+    "kind": "youtube#commentThread",
+    "etag": "8p5hMspaTFpqMChwQjG6jyDUkiw",
+    "id": "UgwRXECPyOVUkW6yINx4AaABAg",
+    "snippet": {
+      "channelId": "UCh2aTKSbIyxpnOsbHsmV-ig",
+      "videoId": "F1FckJ9ZahI",
+      "topLevelComment": {
+        "kind": "youtube#comment",
+        "etag": "a3ksAMV-WktIFDHLii9YQnJSbwg",
+        "id": "UgwRXECPyOVUkW6yINx4AaABAg",
+        "snippet": {
+          "channelId": "UCh2aTKSbIyxpnOsbHsmV-ig",
+          "videoId": "F1FckJ9ZahI",
+          "textDisplay": "Wicked mother",
+          "textOriginal": "Wicked mother",
+          "authorDisplayName": "@violadior2041",
+          "authorProfileImageUrl": "https://yt3.ggpht.com/ytc/AIdro_kMlxNHPF9yHf68xS-SXHG81WHpwv6wYTAtuzSuu7_-DcE=s48-c-k-c0x00ffffff-no-rj",
+          "authorChannelUrl": "http://www.youtube.com/@violadior2041",
+          "authorChannelId": {
+            "value": "UCozd9tBqONJfbTj3s8R7gpg"
+          },
+          "canRate": true,
+          "viewerRating": "none",
+          "likeCount": 0,
+          "publishedAt": "2026-08-27T16:09:50Z",
+          "updatedAt": "2026-08-27T16:09:50Z"
+        }
+      },
+      "canReply": true,
+      "totalReplyCount": 0,
+      "isPublic": true
+    }
+  },
+  {
+    "kind": "youtube#commentThread",
+    "etag": "0FNkPDgEQITUBeS-XPWpBtY67kA",
+    "id": "UgxWamaWFXPzxzRrB8d4AaABAg",
+    "snippet": {
+      "channelId": "UCh2aTKSbIyxpnOsbHsmV-ig",
+      "videoId": "F1FckJ9ZahI",
+      "topLevelComment": {
+        "kind": "youtube#comment",
+        "etag": "DACtcEpJeEx34vBd84L25oKgVt8",
+        "id": "UgxWamaWFXPzxzRrB8d4AaABAg",
+        "snippet": {
+          "channelId": "UCh2aTKSbIyxpnOsbHsmV-ig",
+          "videoId": "F1FckJ9ZahI",
+          "textDisplay": "My issue is why was she hitting him, it just is so bizarre to me , because if she really wanted him to leave, what is the violence for, I understand if she’s tired of how he’s acting, which still isn’t OK, but all she kept telling him was to leave, but then she kept hitting him, how does she expect him to get up and pack anything? If she’s going to hit him, people like her blow my mind because it’s hypocrisy, you want to literally sit on top of someone and elbow them in the back, telling them to leave, while you are literally straddling them and biting them, exactly how do you expect someone to do anything, and then she proceeds to get mad because he’s not leaving as if she isn’t physically restraining him, if you want someone out of your house like a child in that instance, tell them that you will come back in an hour with the police if they are not out, why are we getting more mad at someone for not leaving when we are literally stopping them from leaving, my mom kicked me out and that was sucky, but the only thing that I can give her props for, she gave me a good few weeks, and she took me to my new place, I decided to live with my grandmother, after she kicked me out, and she drove four hours to meet my Grandmother, my mom had her hardships, she only gave me three boxes, but she gave me a folder with all of my important documents in it, she still was angry with me wanted me to leave, which was hurtful, but it’s so many other ways to simply express your emotions.",
+          "textOriginal": "My issue is why was she hitting him, it just is so bizarre to me , because if she really wanted him to leave, what is the violence for, I understand if she’s tired of how he’s acting, which still isn’t OK, but all she kept telling him was to leave, but then she kept hitting him, how does she expect him to get up and pack anything? If she’s going to hit him, people like her blow my mind because it’s hypocrisy, you want to literally sit on top of someone and elbow them in the back, telling them to leave, while you are literally straddling them and biting them, exactly how do you expect someone to do anything, and then she proceeds to get mad because he’s not leaving as if she isn’t physically restraining him, if you want someone out of your house like a child in that instance, tell them that you will come back in an hour with the police if they are not out, why are we getting more mad at someone for not leaving when we are literally stopping them from leaving, my mom kicked me out and that was sucky, but the only thing that I can give her props for, she gave me a good few weeks, and she took me to my new place, I decided to live with my grandmother, after she kicked me out, and she drove four hours to meet my Grandmother, my mom had her hardships, she only gave me three boxes, but she gave me a folder with all of my important documents in it, she still was angry with me wanted me to leave, which was hurtful, but it’s so many other ways to simply express your emotions.",
+          "authorDisplayName": "@lilycash9784",
+          "authorProfileImageUrl": "https://yt3.ggpht.com/ytc/AIdro_nmlb3M6_5wKl0toD-TfOKDAwyJOGUnLrVxpZdIBFC5czg=s48-c-k-c0x00ffffff-no-rj",
+          "authorChannelUrl": "http://www.youtube.com/@lilycash9784",
+          "authorChannelId": {
+            "value": "UC0RpQsLrZPVVaP7Lc3hAhzQ"
+          },
+          "canRate": true,
+          "viewerRating": "none",
+          "likeCount": 0,
+          "publishedAt": "2026-08-27T16:09:02Z",
+          "updatedAt": "2026-08-27T16:09:02Z"
+        }
+      },
+      "canReply": true,
+      "totalReplyCount": 0,
+      "isPublic": true
+    }
+  },
+  {
+    "kind": "youtube#commentThread",
+    "etag": "ELkzaqsaKe7XsMRRo1wLqWg2vhs",
+    "id": "Ugxiqnz85uZsmhVsfGd4AaABAg",
+    "snippet": {
+      "channelId": "UCh2aTKSbIyxpnOsbHsmV-ig",
+      "videoId": "F1FckJ9ZahI",
+      "topLevelComment": {
+        "kind": "youtube#comment",
+        "etag": "MsWbIAS3qp7h1lBBhT6PyNGBy7c",
+        "id": "Ugxiqnz85uZsmhVsfGd4AaABAg",
+        "snippet": {
+          "channelId": "UCh2aTKSbIyxpnOsbHsmV-ig",
+          "videoId": "F1FckJ9ZahI",
+          "textDisplay": "Cps going to come across this",
+          "textOriginal": "Cps going to come across this",
+          "authorDisplayName": "@Bigjaymoss",
+          "authorProfileImageUrl": "https://yt3.ggpht.com/_B6xoXJIYNVQD7wMvu-YhA2epa9T1JAgKdEvgCNZ-Zs8tCDAQzecHil9nNTJeIPygRAFVn8W=s48-c-k-c0x00ffffff-no-rj",
+          "authorChannelUrl": "http://www.youtube.com/@Bigjaymoss",
+          "authorChannelId": {
+            "value": "UCX4bj5skaUWWhyvSHweL49w"
+          },
+          "canRate": true,
+          "viewerRating": "none",
+          "likeCount": 0,
+          "publishedAt": "2026-08-27T16:00:54Z",
+          "updatedAt": "2026-08-27T16:00:54Z"
+        }
+      },
+      "canReply": true,
+      "totalReplyCount": 0,
+      "isPublic": true
+    }
+  },
+  {
+    "kind": "youtube#commentThread",
+    "etag": "JUvvXurVCDU90dJwqFmdzvEeub8",
+    "id": "Ugxq2qT1opTj0yVyz7R4AaABAg",
+    "snippet": {
+      "channelId": "UCh2aTKSbIyxpnOsbHsmV-ig",
+      "videoId": "F1FckJ9ZahI",
+      "topLevelComment": {
+        "kind": "youtube#comment",
+        "etag": "VPDJQ-xiErz394RkEpapnl5-lUE",
+        "id": "Ugxq2qT1opTj0yVyz7R4AaABAg",
+        "snippet": {
+          "channelId": "UCh2aTKSbIyxpnOsbHsmV-ig",
+          "videoId": "F1FckJ9ZahI",
+          "textDisplay": "It’s very obvious that she hates his father and have been waiting for the moment for him to turn 18 so she could throw him out smh 🤦🏽‍♀️ <br><br>Instead of hating her child she should hate herself for choosing his father to procreate with 🤷🏽‍♀️ <br><br>She chose his father not him and she just activated her own karma.",
+          "textOriginal": "It’s very obvious that she hates his father and have been waiting for the moment for him to turn 18 so she could throw him out smh 🤦🏽‍♀️ \n\nInstead of hating her child she should hate herself for choosing his father to procreate with 🤷🏽‍♀️ \n\nShe chose his father not him and she just activated her own karma.",
+          "authorDisplayName": "@angelasmith1443",
+          "authorProfileImageUrl": "https://yt3.ggpht.com/ytc/AIdro_lcn_6i0tZy7WisiEO9OHz41zbNDvjNc4Z4mkyJrKRMzA=s48-c-k-c0x00ffffff-no-rj",
+          "authorChannelUrl": "http://www.youtube.com/@angelasmith1443",
+          "authorChannelId": {
+            "value": "UCOHlo67uNUBs7itTYnUppOg"
+          },
+          "canRate": true,
+          "viewerRating": "none",
+          "likeCount": 0,
+          "publishedAt": "2026-08-27T15:52:53Z",
+          "updatedAt": "2026-08-27T15:53:56Z"
+        }
+      },
+      "canReply": true,
+      "totalReplyCount": 0,
+      "isPublic": true
+    }
+  },
+  {
+    "kind": "youtube#commentThread",
+    "etag": "hiaQ3HOWTFeCxDiHllWTgKCrNLU",
+    "id": "UgxhrsMVJ9pKUnLndo14AaABAg",
+    "snippet": {
+      "channelId": "UCh2aTKSbIyxpnOsbHsmV-ig",
+      "videoId": "p_9cWFJlcZw",
+      "topLevelComment": {
+        "kind": "youtube#comment",
+        "etag": "vXQ0aHhQ-th2wuTZ_e_2zMoqZxA",
+        "id": "UgxhrsMVJ9pKUnLndo14AaABAg",
+        "snippet": {
+          "channelId": "UCh2aTKSbIyxpnOsbHsmV-ig",
+          "videoId": "p_9cWFJlcZw",
+          "textDisplay": "This vid is so fuckin fire",
+          "textOriginal": "This vid is so fuckin fire",
+          "authorDisplayName": "@sKiiTzLOL",
+          "authorProfileImageUrl": "https://yt3.ggpht.com/quAv_K1DYeZvq22B27peQqyuuKahfgSOugzJ0uJ3Ca7bnAc0qv9mqJ5SMuV8sSSycHj64S1yPg=s48-c-k-c0x00ffffff-no-rj",
+          "authorChannelUrl": "http://www.youtube.com/@sKiiTzLOL",
+          "authorChannelId": {
+            "value": "UCV3MHBtvAuF6m7Gj2mD4aqA"
+          },
+          "canRate": true,
+          "viewerRating": "none",
+          "likeCount": 0,
+          "publishedAt": "2026-08-27T15:43:22Z",
+          "updatedAt": "2026-08-27T15:43:22Z"
+        }
+      },
+      "canReply": true,
+      "totalReplyCount": 0,
+      "isPublic": true
+    }
+  },
+  {
+    "kind": "youtube#commentThread",
+    "etag": "gPBK4WjrQLpBiOr8pybHo9EGrNE",
+    "id": "UgxQfUIPYj2dAJjHEsJ4AaABAg",
+    "snippet": {
+      "channelId": "UCh2aTKSbIyxpnOsbHsmV-ig",
+      "videoId": "p_9cWFJlcZw",
+      "topLevelComment": {
+        "kind": "youtube#comment",
+        "etag": "cjnmsO31fc4a5lGN9mgidt7Y3v8",
+        "id": "UgxQfUIPYj2dAJjHEsJ4AaABAg",
+        "snippet": {
+          "channelId": "UCh2aTKSbIyxpnOsbHsmV-ig",
+          "videoId": "p_9cWFJlcZw",
+          "textDisplay": "You need to react to the next pet",
+          "textOriginal": "You need to react to the next pet",
+          "authorDisplayName": "@Sparkydj24",
+          "authorProfileImageUrl": "https://yt3.ggpht.com/iKnun8R5doQviFZypdEUt1UidYxHTwTv-_3ZbhVmK7qpOWHU6F0sTjt8SZDjcuZYmll26Vc6Ag=s48-c-k-c0x00ffffff-no-rj",
+          "authorChannelUrl": "http://www.youtube.com/@Sparkydj24",
+          "authorChannelId": {
+            "value": "UCly9wazKBCXuyd_QvlqeMiw"
+          },
+          "canRate": true,
+          "viewerRating": "none",
+          "likeCount": 0,
+          "publishedAt": "2026-08-27T15:14:34Z",
+          "updatedAt": "2026-08-27T15:14:34Z"
+        }
+      },
+      "canReply": true,
+      "totalReplyCount": 0,
+      "isPublic": true
+    }
+  },
+  {
+    "kind": "youtube#commentThread",
+    "etag": "-QdkWH2gmz_JbNCXls9sDflDrls",
+    "id": "Ugxhem71IobLnNoIrfl4AaABAg",
+    "snippet": {
+      "channelId": "UCh2aTKSbIyxpnOsbHsmV-ig",
+      "videoId": "ycqwojS9Qi0",
+      "topLevelComment": {
+        "kind": "youtube#comment",
+        "etag": "BVjdiuzPBCPr_TUIG4E3GFoHonw",
+        "id": "Ugxhem71IobLnNoIrfl4AaABAg",
+        "snippet": {
+          "channelId": "UCh2aTKSbIyxpnOsbHsmV-ig",
+          "videoId": "ycqwojS9Qi0",
+          "textDisplay": "100 days for 100,000 I’m gone",
+          "textOriginal": "100 days for 100,000 I’m gone",
+          "authorDisplayName": "@duprebates7103",
+          "authorProfileImageUrl": "https://yt3.ggpht.com/ytc/AIdro_nZ7hv-LVyn9kGuWcqXTvOhURsHOlquItcChmnGeDc=s48-c-k-c0x00ffffff-no-rj",
+          "authorChannelUrl": "http://www.youtube.com/@duprebates7103",
+          "authorChannelId": {
+            "value": "UCvYBATmiteD2m1Xod8OW5tw"
+          },
+          "canRate": true,
+          "viewerRating": "none",
+          "likeCount": 0,
+          "publishedAt": "2026-08-27T15:08:21Z",
+          "updatedAt": "2026-08-27T15:08:21Z"
+        }
+      },
+      "canReply": true,
+      "totalReplyCount": 0,
+      "isPublic": true
+    }
+  },
+  {
+    "kind": "youtube#commentThread",
     "etag": "ztj9zwXu64OBqtH1lX65oCW3mSs",
     "id": "UgzqV8fS6BpwFoG8fu54AaABAg",
     "snippet": {
@@ -2984,414 +3392,6 @@
           "likeCount": 0,
           "publishedAt": "2026-08-26T22:05:37Z",
           "updatedAt": "2026-08-26T22:05:37Z"
-        }
-      },
-      "canReply": true,
-      "totalReplyCount": 0,
-      "isPublic": true
-    }
-  },
-  {
-    "kind": "youtube#commentThread",
-    "etag": "65KS_jP_AQ6qsVVT6icsrVfQaAY",
-    "id": "UgyMAJM_6UUJpBRtZWF4AaABAg",
-    "snippet": {
-      "channelId": "UCh2aTKSbIyxpnOsbHsmV-ig",
-      "videoId": "AKBktfG0FkU",
-      "topLevelComment": {
-        "kind": "youtube#comment",
-        "etag": "3rwxaGEU3QB_YQh6IPawvxRXdck",
-        "id": "UgyMAJM_6UUJpBRtZWF4AaABAg",
-        "snippet": {
-          "channelId": "UCh2aTKSbIyxpnOsbHsmV-ig",
-          "videoId": "AKBktfG0FkU",
-          "textDisplay": "If he was skinny real talk",
-          "textOriginal": "If he was skinny real talk",
-          "authorDisplayName": "@Justin_favella",
-          "authorProfileImageUrl": "https://yt3.ggpht.com/RnaBWBipJQOm7dlHzBiEOKJXox0-xUsBtNx4Q-bzQg2xi2j1xDK1y6YkvFLZD0ZlMxLJzhyasrw=s48-c-k-c0x00ffffff-no-rj",
-          "authorChannelUrl": "http://www.youtube.com/@Justin_favella",
-          "authorChannelId": {
-            "value": "UCa1S_AgscVdL1SFvrK7y_Gg"
-          },
-          "canRate": true,
-          "viewerRating": "none",
-          "likeCount": 0,
-          "publishedAt": "2026-08-26T22:00:08Z",
-          "updatedAt": "2026-08-26T22:00:08Z"
-        }
-      },
-      "canReply": true,
-      "totalReplyCount": 0,
-      "isPublic": true
-    }
-  },
-  {
-    "kind": "youtube#commentThread",
-    "etag": "mgGmwyAyBG4xNUj7H8EuzE3t56c",
-    "id": "UgzVgJ0KKGKFPLW6zcF4AaABAg",
-    "snippet": {
-      "channelId": "UCh2aTKSbIyxpnOsbHsmV-ig",
-      "videoId": "NprjpUseIgk",
-      "topLevelComment": {
-        "kind": "youtube#comment",
-        "etag": "047KdvaKP7r6lGtdg0zKbau5ZEU",
-        "id": "UgzVgJ0KKGKFPLW6zcF4AaABAg",
-        "snippet": {
-          "channelId": "UCh2aTKSbIyxpnOsbHsmV-ig",
-          "videoId": "NprjpUseIgk",
-          "textDisplay": "God Bless you Agent. Big Blessings.",
-          "textOriginal": "God Bless you Agent. Big Blessings.",
-          "authorDisplayName": "@messybabyyoda",
-          "authorProfileImageUrl": "https://yt3.ggpht.com/eRPVdr0FUtJsSqOrmEQca7XLz4x2lSAeJ2jxLsieXAwkJCdJEZBz9Kq9xsIrZ54vAf5aWAAx=s48-c-k-c0x00ffffff-no-rj",
-          "authorChannelUrl": "http://www.youtube.com/@messybabyyoda",
-          "authorChannelId": {
-            "value": "UC3AAywz2sYgPJI0PH4R5x4g"
-          },
-          "canRate": true,
-          "viewerRating": "none",
-          "likeCount": 0,
-          "publishedAt": "2026-08-26T21:58:49Z",
-          "updatedAt": "2026-08-26T21:58:49Z"
-        }
-      },
-      "canReply": true,
-      "totalReplyCount": 0,
-      "isPublic": true
-    }
-  },
-  {
-    "kind": "youtube#commentThread",
-    "etag": "_YdJm9weY5wOjo19jJVuE8fwsho",
-    "id": "Ugx14SzVzom9h8fZt9p4AaABAg",
-    "snippet": {
-      "channelId": "UCh2aTKSbIyxpnOsbHsmV-ig",
-      "videoId": "eDXjil_NjPM",
-      "topLevelComment": {
-        "kind": "youtube#comment",
-        "etag": "XDZUstizDpEMmrINGCKGA2rCty8",
-        "id": "Ugx14SzVzom9h8fZt9p4AaABAg",
-        "snippet": {
-          "channelId": "UCh2aTKSbIyxpnOsbHsmV-ig",
-          "videoId": "eDXjil_NjPM",
-          "textDisplay": "Agent love you and all of amp I was wondering if you can do a video touching what sony is doing with the gaming world I know you are pc gamer but with will effect all of us I believe love what you do bro 🔥💯",
-          "textOriginal": "Agent love you and all of amp I was wondering if you can do a video touching what sony is doing with the gaming world I know you are pc gamer but with will effect all of us I believe love what you do bro 🔥💯",
-          "authorDisplayName": "@Kalicok96",
-          "authorProfileImageUrl": "https://yt3.ggpht.com/ytc/AIdro_nzTtI6dXn-Cu4_vvTKcrP230DTqZvqC3fSmF5X7oUDAJmoMTco-_b3LV3y5NsoSbrKww=s48-c-k-c0x00ffffff-no-rj",
-          "authorChannelUrl": "http://www.youtube.com/@Kalicok96",
-          "authorChannelId": {
-            "value": "UC_dJAsNO5npupnruWSUxHfA"
-          },
-          "canRate": true,
-          "viewerRating": "none",
-          "likeCount": 0,
-          "publishedAt": "2026-08-26T21:28:05Z",
-          "updatedAt": "2026-08-26T21:28:05Z"
-        }
-      },
-      "canReply": true,
-      "totalReplyCount": 0,
-      "isPublic": true
-    }
-  },
-  {
-    "kind": "youtube#commentThread",
-    "etag": "OmSZ1tiPnlk0zQ-SWL8g9lE2fTw",
-    "id": "UgwxGukj40MG5VPDQhd4AaABAg",
-    "snippet": {
-      "channelId": "UCh2aTKSbIyxpnOsbHsmV-ig",
-      "videoId": "DjHc9siXkCQ",
-      "topLevelComment": {
-        "kind": "youtube#comment",
-        "etag": "AGMbUkmxAw7oODFDh4gXcnLId-4",
-        "id": "UgwxGukj40MG5VPDQhd4AaABAg",
-        "snippet": {
-          "channelId": "UCh2aTKSbIyxpnOsbHsmV-ig",
-          "videoId": "DjHc9siXkCQ",
-          "textDisplay": "It’s crazy… if my girls friend started doing shit like that, I would tell my girl her friend is a hoe lol entrapment. Girls do not apply pressure like that man.. too good to be true. Smh",
-          "textOriginal": "It’s crazy… if my girls friend started doing shit like that, I would tell my girl her friend is a hoe lol entrapment. Girls do not apply pressure like that man.. too good to be true. Smh",
-          "authorDisplayName": "@lieu724",
-          "authorProfileImageUrl": "https://yt3.ggpht.com/ytc/AIdro_lJjCVsfLoyo_vo-yT342UxZjO0ajtdd4y-T7_xj8c=s48-c-k-c0x00ffffff-no-rj",
-          "authorChannelUrl": "http://www.youtube.com/@lieu724",
-          "authorChannelId": {
-            "value": "UCLM0NKAz941BwogOrLBOWuw"
-          },
-          "canRate": true,
-          "viewerRating": "none",
-          "likeCount": 0,
-          "publishedAt": "2026-08-26T21:19:39Z",
-          "updatedAt": "2026-08-26T21:27:23Z"
-        }
-      },
-      "canReply": true,
-      "totalReplyCount": 0,
-      "isPublic": true
-    }
-  },
-  {
-    "kind": "youtube#commentThread",
-    "etag": "VSL2uEwH4LueufnpIM52Jjguwe4",
-    "id": "UgxMlknfMz4geX8YILh4AaABAg",
-    "snippet": {
-      "channelId": "UCh2aTKSbIyxpnOsbHsmV-ig",
-      "videoId": "VQtcZmk8sts",
-      "topLevelComment": {
-        "kind": "youtube#comment",
-        "etag": "RFxFe_dMuQi7q5IVUos4Tb8verQ",
-        "id": "UgxMlknfMz4geX8YILh4AaABAg",
-        "snippet": {
-          "channelId": "UCh2aTKSbIyxpnOsbHsmV-ig",
-          "videoId": "VQtcZmk8sts",
-          "textDisplay": "Crows eat dead carrion. Chillin at entrance of that hell hole",
-          "textOriginal": "Crows eat dead carrion. Chillin at entrance of that hell hole",
-          "authorDisplayName": "@sarmooriginal8158",
-          "authorProfileImageUrl": "https://yt3.ggpht.com/ytc/AIdro_lseQg231ydbt8RLw8g7h_qLMvNFUgGUFperVI5jg=s48-c-k-c0x00ffffff-no-rj",
-          "authorChannelUrl": "http://www.youtube.com/@sarmooriginal8158",
-          "authorChannelId": {
-            "value": "UC0aZ97T_4jHUzriCgLggPcg"
-          },
-          "canRate": true,
-          "viewerRating": "none",
-          "likeCount": 0,
-          "publishedAt": "2026-08-26T21:18:16Z",
-          "updatedAt": "2026-08-26T21:18:16Z"
-        }
-      },
-      "canReply": true,
-      "totalReplyCount": 0,
-      "isPublic": true
-    }
-  },
-  {
-    "kind": "youtube#commentThread",
-    "etag": "hcS8kJakaMe6gOs-aUnIOwiMcxo",
-    "id": "UgyLDqdPG1BhGjf7YKF4AaABAg",
-    "snippet": {
-      "channelId": "UCh2aTKSbIyxpnOsbHsmV-ig",
-      "videoId": "Mc0b4n_jJSA",
-      "topLevelComment": {
-        "kind": "youtube#comment",
-        "etag": "gIcfJ3pp6ZyfExFncHUrU3gbVRM",
-        "id": "UgyLDqdPG1BhGjf7YKF4AaABAg",
-        "snippet": {
-          "channelId": "UCh2aTKSbIyxpnOsbHsmV-ig",
-          "videoId": "Mc0b4n_jJSA",
-          "textDisplay": "Pour agent 😢😂😂😂😂😂😂",
-          "textOriginal": "Pour agent 😢😂😂😂😂😂😂",
-          "authorDisplayName": "@DalighieriInferno",
-          "authorProfileImageUrl": "https://yt3.ggpht.com/ytc/AIdro_koRtQTuIwjQ4FP3RZVg1uE66PaOdUeqFgH8lWkw-1bt37GjlJuRBJ7yTL7l5mFm3VeNQ=s48-c-k-c0x00ffffff-no-rj",
-          "authorChannelUrl": "http://www.youtube.com/@DalighieriInferno",
-          "authorChannelId": {
-            "value": "UCQ6DdUpOSrrKqSyy2mnEcXw"
-          },
-          "canRate": true,
-          "viewerRating": "none",
-          "likeCount": 0,
-          "publishedAt": "2026-08-26T21:15:59Z",
-          "updatedAt": "2026-08-26T21:15:59Z"
-        }
-      },
-      "canReply": true,
-      "totalReplyCount": 0,
-      "isPublic": true
-    }
-  },
-  {
-    "kind": "youtube#commentThread",
-    "etag": "JpQMVzQ41HbWD532cmcB32eWY2Y",
-    "id": "Ugwrc_tjfchvruHPfiZ4AaABAg",
-    "snippet": {
-      "channelId": "UCh2aTKSbIyxpnOsbHsmV-ig",
-      "videoId": "F1FckJ9ZahI",
-      "topLevelComment": {
-        "kind": "youtube#comment",
-        "etag": "jbbVO7qt8P04pKHq-zf5b0UnHLQ",
-        "id": "Ugwrc_tjfchvruHPfiZ4AaABAg",
-        "snippet": {
-          "channelId": "UCh2aTKSbIyxpnOsbHsmV-ig",
-          "videoId": "F1FckJ9ZahI",
-          "textDisplay": "bro THIS IS DISGUSTING. FIRST OF ALL INAPRORIENT AND SECOND OF ALL ABUSE WHAT IS THIS THIS MOM SHOULDENT HAVE JUSTICE",
-          "textOriginal": "bro THIS IS DISGUSTING. FIRST OF ALL INAPRORIENT AND SECOND OF ALL ABUSE WHAT IS THIS THIS MOM SHOULDENT HAVE JUSTICE",
-          "authorDisplayName": "@DatUser4",
-          "authorProfileImageUrl": "https://yt3.ggpht.com/SomrU_jpvjfgYJooOOc8b0kl4Ea9TBGUjIeU5IryHxWTk6O_kkCexGTKju7MoHPTDhqxQqJNDw=s48-c-k-c0x00ffffff-no-rj",
-          "authorChannelUrl": "http://www.youtube.com/@DatUser4",
-          "authorChannelId": {
-            "value": "UCd4n9YUwNFvzRTHuG2HyiNw"
-          },
-          "canRate": true,
-          "viewerRating": "none",
-          "likeCount": 0,
-          "publishedAt": "2026-08-26T21:00:25Z",
-          "updatedAt": "2026-08-26T21:00:25Z"
-        }
-      },
-      "canReply": true,
-      "totalReplyCount": 0,
-      "isPublic": true
-    }
-  },
-  {
-    "kind": "youtube#commentThread",
-    "etag": "hG_j6PrWbGaUFT7u9nzwwtjV31A",
-    "id": "Ugxw__sFL0OWQn3fifV4AaABAg",
-    "snippet": {
-      "channelId": "UCh2aTKSbIyxpnOsbHsmV-ig",
-      "videoId": "F1FckJ9ZahI",
-      "topLevelComment": {
-        "kind": "youtube#comment",
-        "etag": "VBDquUaUdlkSy8TRywQzMNr5GmI",
-        "id": "Ugxw__sFL0OWQn3fifV4AaABAg",
-        "snippet": {
-          "channelId": "UCh2aTKSbIyxpnOsbHsmV-ig",
-          "videoId": "F1FckJ9ZahI",
-          "textDisplay": "Ishowspeed&#39;s mom 2.0",
-          "textOriginal": "Ishowspeed's mom 2.0",
-          "authorDisplayName": "@Saifadilmajed80",
-          "authorProfileImageUrl": "https://yt3.ggpht.com/78V_O2M-V0UQ1-Nd-Q2nVE_UgE-xwjkug9QILTUzwZtY57AH83lzrTSptdd6PcIjjLaK34WkqRc=s48-c-k-c0x00ffffff-no-rj",
-          "authorChannelUrl": "http://www.youtube.com/@Saifadilmajed80",
-          "authorChannelId": {
-            "value": "UCamh2GK6SOmammwEQ35OI3Q"
-          },
-          "canRate": true,
-          "viewerRating": "none",
-          "likeCount": 0,
-          "publishedAt": "2026-08-26T20:50:37Z",
-          "updatedAt": "2026-08-26T20:50:37Z"
-        }
-      },
-      "canReply": true,
-      "totalReplyCount": 0,
-      "isPublic": true
-    }
-  },
-  {
-    "kind": "youtube#commentThread",
-    "etag": "-29qcaKVDsRucvb6W2A0YmmHkxo",
-    "id": "UgxnJGNwRQOvezmTECp4AaABAg",
-    "snippet": {
-      "channelId": "UCh2aTKSbIyxpnOsbHsmV-ig",
-      "videoId": "F1FckJ9ZahI",
-      "topLevelComment": {
-        "kind": "youtube#comment",
-        "etag": "VeeOLoETaTeR9A6X6mJY16ju2so",
-        "id": "UgxnJGNwRQOvezmTECp4AaABAg",
-        "snippet": {
-          "channelId": "UCh2aTKSbIyxpnOsbHsmV-ig",
-          "videoId": "F1FckJ9ZahI",
-          "textDisplay": "He needs law by mike",
-          "textOriginal": "He needs law by mike",
-          "authorDisplayName": "@andrewvallejo4456",
-          "authorProfileImageUrl": "https://yt3.ggpht.com/ytc/AIdro_lO1bg78qyz0HR_ZIH8s5qeSfzYr9fVSd1DukOaqgMnQ42rwYpPYWufcdbL9Z9Zby0O7g=s48-c-k-c0x00ffffff-no-rj",
-          "authorChannelUrl": "http://www.youtube.com/@andrewvallejo4456",
-          "authorChannelId": {
-            "value": "UC-_dvMNGN4ucSDo2Irl9kjg"
-          },
-          "canRate": true,
-          "viewerRating": "none",
-          "likeCount": 1,
-          "publishedAt": "2026-08-26T20:37:03Z",
-          "updatedAt": "2026-08-26T20:37:03Z"
-        }
-      },
-      "canReply": true,
-      "totalReplyCount": 0,
-      "isPublic": true
-    }
-  },
-  {
-    "kind": "youtube#commentThread",
-    "etag": "BkBdbQUfmxr_5VodhAkBbcwxW88",
-    "id": "UgxfmSRp49vvW4EtQXh4AaABAg",
-    "snippet": {
-      "channelId": "UCh2aTKSbIyxpnOsbHsmV-ig",
-      "videoId": "F1FckJ9ZahI",
-      "topLevelComment": {
-        "kind": "youtube#comment",
-        "etag": "MAyQy5XvKzW1qO9FgXpg8Zjmeig",
-        "id": "UgxfmSRp49vvW4EtQXh4AaABAg",
-        "snippet": {
-          "channelId": "UCh2aTKSbIyxpnOsbHsmV-ig",
-          "videoId": "F1FckJ9ZahI",
-          "textDisplay": "W Gay rights analogy",
-          "textOriginal": "W Gay rights analogy",
-          "authorDisplayName": "@DeadFløwerAudio",
-          "authorProfileImageUrl": "https://yt3.ggpht.com/T_qK1qODPc4zKhhsbkkOPyXAGvMvEKjNt6DTME9pHfiO3zkbrgyxQNLos3udWaCAgXJ3epcjKg=s48-c-k-c0x00ffffff-no-rj",
-          "authorChannelUrl": "http://www.youtube.com/@DeadFl%C3%B8werAudio",
-          "authorChannelId": {
-            "value": "UCys6Uw5is132FgcUDv6UGWg"
-          },
-          "canRate": true,
-          "viewerRating": "none",
-          "likeCount": 0,
-          "publishedAt": "2026-08-26T20:33:14Z",
-          "updatedAt": "2026-08-26T20:33:14Z"
-        }
-      },
-      "canReply": true,
-      "totalReplyCount": 0,
-      "isPublic": true
-    }
-  },
-  {
-    "kind": "youtube#commentThread",
-    "etag": "F_RPjjTq268AvyM75XcjAe7bvJc",
-    "id": "UgxveDvYPHLEN_-eM994AaABAg",
-    "snippet": {
-      "channelId": "UCh2aTKSbIyxpnOsbHsmV-ig",
-      "videoId": "NprjpUseIgk",
-      "topLevelComment": {
-        "kind": "youtube#comment",
-        "etag": "LgUdUX4yxcFPwk-zB7qr39EUZNc",
-        "id": "UgxveDvYPHLEN_-eM994AaABAg",
-        "snippet": {
-          "channelId": "UCh2aTKSbIyxpnOsbHsmV-ig",
-          "videoId": "NprjpUseIgk",
-          "textDisplay": "Agent with some straight trash advice in the beginning talkin bout “preserve family” mf his mom literally HATES his gutts, if lil bro died infront of her she wouldn’t shed a tear, this kid needs to leave that household and never return. Your “mom” is officially dead to you now, focus on your grind and start your own family.",
-          "textOriginal": "Agent with some straight trash advice in the beginning talkin bout “preserve family” mf his mom literally HATES his gutts, if lil bro died infront of her she wouldn’t shed a tear, this kid needs to leave that household and never return. Your “mom” is officially dead to you now, focus on your grind and start your own family.",
-          "authorDisplayName": "@ayodhey",
-          "authorProfileImageUrl": "https://yt3.ggpht.com/5VK63mVxr7i8qN2a8mVky7IOBEbQ0RILPpKjg85ozoxG2tdX6mo5pXjoTDsNsArmkAecVJp6=s48-c-k-c0x00ffffff-no-rj",
-          "authorChannelUrl": "http://www.youtube.com/@ayodhey",
-          "authorChannelId": {
-            "value": "UCggm0SgKPQZ1923SnEznf7Q"
-          },
-          "canRate": true,
-          "viewerRating": "none",
-          "likeCount": 0,
-          "publishedAt": "2026-08-26T20:24:52Z",
-          "updatedAt": "2026-08-26T20:24:52Z"
-        }
-      },
-      "canReply": true,
-      "totalReplyCount": 0,
-      "isPublic": true
-    }
-  },
-  {
-    "kind": "youtube#commentThread",
-    "etag": "9srsv5DGnufbol8vqRaA5r7tVm8",
-    "id": "Ugx-1e2hc-69ufRND_F4AaABAg",
-    "snippet": {
-      "channelId": "UCh2aTKSbIyxpnOsbHsmV-ig",
-      "videoId": "NprjpUseIgk",
-      "topLevelComment": {
-        "kind": "youtube#comment",
-        "etag": "WoEgY1dV5Z_g2yx3Laur1SgSBxc",
-        "id": "Ugx-1e2hc-69ufRND_F4AaABAg",
-        "snippet": {
-          "channelId": "UCh2aTKSbIyxpnOsbHsmV-ig",
-          "videoId": "NprjpUseIgk",
-          "textDisplay": "I CRIED LISTENING TO THIS . THANK YOU FOR HAVING HIS BACK. 😍",
-          "textOriginal": "I CRIED LISTENING TO THIS . THANK YOU FOR HAVING HIS BACK. 😍",
-          "authorDisplayName": "@lillianfranklin3811",
-          "authorProfileImageUrl": "https://yt3.ggpht.com/ytc/AIdro_mfhzVTKgGktzdtt-CaVeP6ifFZUbdNiwIfQw5XTt8=s48-c-k-c0x00ffffff-no-rj",
-          "authorChannelUrl": "http://www.youtube.com/@lillianfranklin3811",
-          "authorChannelId": {
-            "value": "UCWyIqLmwoihQci-tTFzfhIw"
-          },
-          "canRate": true,
-          "viewerRating": "none",
-          "likeCount": 0,
-          "publishedAt": "2026-08-26T20:12:21Z",
-          "updatedAt": "2026-08-26T20:12:21Z"
         }
       },
       "canReply": true,

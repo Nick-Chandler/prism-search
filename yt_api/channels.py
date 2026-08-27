@@ -25,7 +25,7 @@ def write_channels_json(channels: list[dict[str, object]]) -> None:
     import json
     from pathlib import Path
 
-    output = Path(__file__).parent / "data" / "channels.json"
+    output = Path(__file__).parent.parent / "data" / "channels.json"
     output.write_text(json.dumps(channels, indent=2, ensure_ascii=False), encoding="utf-8")
 
 

@@ -13,11 +13,11 @@ Currently this repo only contains the YouTube Data API v3 fetching layer (`featu
 There is no build step or test suite yet — scripts are run directly.
 
 - Install dependencies: `pip install -r requirements.txt`
-- Run a fetcher/script: `python get_videos.py`, `python get_channels.py`, `python test.py`
+- Run a fetcher/script: `python yt_api/videos.py`, `python yt_api/channels.py`, `python test.py`
 - All fetches require `YOUTUBE_API_KEY` set in the environment (read via `os.environ["YOUTUBE_API_KEY"]`)
 - Type checking: basedpyright, configured in `pyproject.toml` (`reportUnusedCallResult` disabled)
 
-`scripts/` is for mostly one-off/throwaway scripts — not part of the `get_videos.py`/`get_channels.py` fetcher pattern below.
+`scripts/` is for mostly one-off/throwaway scripts — not part of the `videos.py`/`channels.py` fetcher pattern below.
 
 ## YouTube Data API v3 reference
 
@@ -29,7 +29,7 @@ There is no build step or test suite yet — scripts are run directly.
 
 ## Architecture
 
-`get_videos.py` and `get_channels.py` each wrap one YouTube Data API v3 `list` endpoint (`videos`, `channels`) and follow the same internal shape — when adding a new resource fetcher (e.g. playlists), mirror this pattern rather than inventing a new one:
+`yt_api/videos.py` and `yt_api/channels.py` each wrap one YouTube Data API v3 `list` endpoint (`videos`, `channels`) and follow the same internal shape — when adding a new resource fetcher (e.g. playlists), mirror this pattern rather than inventing a new one:
 
 - `PARTS` — tuple of API `part` values requested by default, passed through as the `parts` kwarg
 - `MAX_IDS_PER_REQUEST = 50` — the API's per-call ID limit
@@ -40,7 +40,7 @@ There is no build step or test suite yet — scripts are run directly.
   - `write_json=True` (default): calls a `write_<resource>s_json()` helper at the end that dumps results to `data/<resource>.json` (`ensure_ascii=False` so non-ASCII text like translated titles isn't escaped)
   - prints a one-line result count before returning
 
-`get_channels.py` additionally supports lookup by handle (e.g. `@KevinonYoutube`) via `forHandle`, since channels can be identified by ID or handle but not both:
+`yt_api/channels.py` additionally supports lookup by handle (e.g. `@KevinonYoutube`) via `forHandle`, since channels can be identified by ID or handle but not both:
 - `channel_ids` and `handles` are mutually exclusive keyword-only params on `get_channels()` — exactly one must be passed (validated with a `ValueError` at the top of the function)
 - Handle lookups cannot be batched by the API (`forHandle` accepts only one value per request, unlike `id`), so `_request_channel_by_handle()` is called once per handle in a loop regardless of `auto_batching`
 

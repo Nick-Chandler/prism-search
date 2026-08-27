@@ -16,7 +16,7 @@ def write_comment_threads_json(comment_threads: list[dict[str, object]]) -> None
     import json
     from pathlib import Path
 
-    output = Path(__file__).parent / "data" / "comment_threads.json"
+    output = Path(__file__).parent.parent / "data" / "comment_threads.json"
     output.write_text(json.dumps(comment_threads, indent=2, ensure_ascii=False), encoding="utf-8")
 
 

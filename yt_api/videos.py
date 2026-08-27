@@ -24,7 +24,7 @@ def write_videos_json(videos: list[dict[str, object]]) -> None:
     import json
     from pathlib import Path
 
-    output = Path(__file__).parent / "data" / "videos.json"
+    output = Path(__file__).parent.parent / "data" / "videos.json"
     output.write_text(json.dumps(videos, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
