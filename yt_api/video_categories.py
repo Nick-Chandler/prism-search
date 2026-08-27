@@ -4,18 +4,11 @@ from collections.abc import Iterable
 
 import httpx
 
+from yt_api.utils import write_json as write_json_file
+
 ENDPOINT = "https://www.googleapis.com/youtube/v3/videoCategories"
 
 PARTS = ("snippet",)
-
-
-def write_video_categories_json(video_categories: list[dict[str, object]]) -> None:
-    """Write video category resources to data/video_categories.json."""
-    import json
-    from pathlib import Path
-
-    output = Path(__file__).parent.parent / "data" / "video_categories.json"
-    output.write_text(json.dumps(video_categories, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
 def get_video_categories(
@@ -46,7 +39,7 @@ def get_video_categories(
     print(f"got {len(results)} video category results")
 
     if write_json:
-        write_video_categories_json(results)
+        write_json_file(results, "video_categories.json")
     return results
 
 

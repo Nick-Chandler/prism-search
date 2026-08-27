@@ -4,6 +4,8 @@ from collections.abc import Iterable
 
 import httpx
 
+from yt_api.utils import write_json as write_json_file
+
 ENDPOINT = "https://www.googleapis.com/youtube/v3/commentThreads"
 
 PARTS = ("snippet",)
@@ -11,16 +13,7 @@ PARTS = ("snippet",)
 MAX_RESULTS_PER_PAGE = 100
 
 
-def write_comment_threads_json(comment_threads: list[dict[str, object]]) -> None:
-    """Write comment thread resources to data/comment_threads.json."""
-    import json
-    from pathlib import Path
-
-    output = Path(__file__).parent.parent / "data" / "comment_threads.json"
-    output.write_text(json.dumps(comment_threads, indent=2, ensure_ascii=False), encoding="utf-8")
-
-
-def _request_comment_threads_by_channel(
+def _request_comments_by_channel(
     client: httpx.Client,
     channel_id: str,
     part_value: str,
@@ -49,7 +42,7 @@ def _request_comment_threads_by_channel(
     return items, next_page_token
 
 
-def _request_comment_threads_by_video(
+def _request_comments_by_video(
     client: httpx.Client,
     video_id: str,
     part_value: str,
@@ -78,7 +71,7 @@ def _request_comment_threads_by_video(
     return items, next_page_token
 
 
-def get_comment_threads(
+def get_channel_comments(
     channel_id: str,
     api_key: str,
     *,
@@ -109,7 +102,7 @@ def get_comment_threads(
         page_token: str | None = None
         while len(results) < num_comments:
             max_results = min(MAX_RESULTS_PER_PAGE, num_comments - len(results))
-            items, page_token = _request_comment_threads_by_channel(
+            items, page_token = _request_comments_by_channel(
                 client, channel_id, part_value, api_key, page_token, max_results, hl
             )
             results.extend(items)
@@ -119,11 +112,11 @@ def get_comment_threads(
     print(f"got {len(results)} comment thread results")
 
     if write_json:
-        write_comment_threads_json(results)
+        write_json_file(results, "comment_threads.json")
     return results
 
 
-def get_comment_threads_for_video(
+def get_video_comments(
     video_id: str,
     api_key: str,
     *,
@@ -150,7 +143,7 @@ def get_comment_threads_for_video(
         page_token: str | None = None
         while len(results) < num_comments:
             max_results = min(MAX_RESULTS_PER_PAGE, num_comments - len(results))
-            items, page_token = _request_comment_threads_by_video(
+            items, page_token = _request_comments_by_video(
                 client, video_id, part_value, api_key, page_token, max_results, hl
             )
             results.extend(items)
@@ -160,7 +153,7 @@ def get_comment_threads_for_video(
     print(f"got {len(results)} comment thread results")
 
     if write_json:
-        write_comment_threads_json(results)
+        write_json_file(results, "comment_threads.json")
     return results
 
 
@@ -169,4 +162,4 @@ if __name__ == "__main__":
 
     channel_id = "UCh2aTKSbIyxpnOsbHsmV-ig"
 
-    get_comment_threads(channel_id, os.environ["YOUTUBE_API_KEY"])
+    get_channel_comments(channel_id, os.environ["YOUTUBE_API_KEY"])
