@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with fi
 
 ## Run commands
 
-Run every module here with `-m` from the project root — not as a bare file path. Each file does an absolute intra-package import (`from yt_api.utils import ...`), which only resolves when the project root is on `sys.path` (e.g. via `-m`, or another script run from the root, like `test.py`):
+Run every module here with `-m` from the project root — not as a bare file path. Each file does an absolute intra-package import (`from yt_api.utils import ...`), which only resolves when the project root is on `sys.path` (e.g. via `-m`, or another script run from the root, like `python -m scripts.test`):
 
 - `python -m yt_api.videos`
 - `python -m yt_api.channels`
@@ -15,10 +15,10 @@ Run every module here with `-m` from the project root — not as a bare file pat
 
 ## Shared fetcher pattern
 
-`videos.py`, `channels.py`, `comments.py`, and `video_categories.py` each wrap one YouTube Data API v3 `list` endpoint and follow the same shape — mirror this when adding a new resource fetcher (e.g. playlists):
+`videos.py`, `channels.py`, `comments.py`, and `video_categories.py` each wrap one YouTube Data API v3 `list` endpoint and follow the same shape — mirror this when adding a new resource fetcher (e.g. playlists). (`channels.py` is a deliberate exception: its `get_uploads` also wraps `playlistItems.list`, because it's built on top of `get_channels` rather than being a standalone resource.)
 
 - `PARTS` — tuple of API `part` values requested by default, passed through as the `parts` kwarg
-- `_request_<resource>...(client, ..., part_value, api_key, hl)` — "dumb" single HTTP call, no batching/pagination/validation, takes an already-open `httpx.Client`
+- `_request_<resource>...(client, ..., part_value, api_key[, hl])` — "dumb" single HTTP call, no batching/pagination/validation, takes an already-open `httpx.Client` (`hl` is omitted where the endpoint doesn't support it, e.g. `_request_playlist_items`)
 - `get_<resource>...()` — the public entry point. Owns validation and batching/pagination, prints a one-line result count, and (when `write_json=True`, the default) calls `yt_api/utils.py:write_json()` to dump results to `data/<file>.json`
 - The `write_json` import from `utils.py` is aliased to `write_json_file` in every file (`from yt_api.utils import write_json as write_json_file`) — each `get_*` function also has its own `write_json: bool` kwarg, so importing it under the same name would shadow that parameter inside the function body
 
@@ -40,6 +40,16 @@ Run every module here with `-m` from the project root — not as a bare file pat
 - `handles` cannot be batched by the API (`forHandle` accepts one value per request) — looked up one at a time in a loop regardless of `auto_batching`.
 - Writes to `data/channels.json`.
 
+`get_uploads(api_key, *, channel_id=None, handle=None, num_videos=100, parts=UPLOADS_PARTS, hl=None, timeout=10.0, write_json=True)`
+
+- One channel per call — pass exactly one of `channel_id` / `handle` (raises `ValueError` otherwise).
+- Returns up to `num_videos` upload entries from that channel's auto-generated "uploads" playlist (`contentDetails.relatedPlaylists.uploads`).
+- Calls `get_channels(..., write_json=False)` internally to resolve the channel, so it does **not** rewrite `data/channels.json`.
+- Raises `ValueError` if the channel doesn't resolve or has no uploads playlist.
+- Pages `playlistItems.list` via `nextPageToken` with the same accumulation loop as `comments.py` (`MAX_RESULTS_PER_PAGE = 50`, the API's per-page cap for this endpoint). `playlistItems.list` takes no `hl`.
+- Output is a flat list of playlist items, written to `data/uploads.json`.
+- `UPLOADS_PARTS = ("snippet", "contentDetails")`; entries for deleted/private videos are left in.
+
 ### comments.py
 
 Two entry points, both returning **top-level comments only** (`PARTS = ("snippet",)` — no `replies` part, so replies aren't fetched):
@@ -59,12 +69,23 @@ Two entry points, both returning **top-level comments only** (`PARTS = ("snippet
 
 ### utils.py
 
-`write_json(data, filename)` — writes `data` as indented JSON (`ensure_ascii=False`, so non-ASCII text like translated titles isn't escaped) to `data/<filename>`, relative to the project root (`Path(__file__).parent.parent`). Shared by all four fetchers above.
+`write_json(data, filename)` — writes `data` (a list of resource dicts) as indented JSON (`ensure_ascii=False`, so non-ASCII text like translated titles isn't escaped) to `data/<filename>`, relative to the project root (`Path(__file__).parent.parent`). Shared by every `get_*` fetcher above.
+
+## Tests
+
+`../tests/` (one file per module: `test_videos.py`, `test_channels.py`, `test_comments.py`, `test_video_categories.py`, `test_utils.py`) covers the "smart" logic in each `get_*` function — validation, batching, and pagination — by monkeypatching the `_request_<resource>...` functions to return canned data instead of hitting the network. Since `video_categories.py` has no `_request_*` helper (the call is inlined), its tests monkeypatch `httpx.Client.get` directly instead.
+
+`test_channels.py` also monkeypatches `get_channels` itself for the `get_uploads` tests, since `get_uploads` is layered on top of `get_channels` rather than calling a `_request_*` helper directly.
+
+This intentionally does not verify YouTube's actual response shape or field names — that's what running `scripts/test.py` against the real API is for. When adding a new resource fetcher, mirror this split: mock the `_request_*` function (or `httpx.Client.get` if there isn't one) to test the logic you wrote, not the API itself.
+
+Run with `pytest` (or `python -m pytest`) from the project root — `pyproject.toml` sets `pythonpath = ["."]` so `yt_api` resolves either way.
 
 ## YouTube Data API v3 reference
 
 - Overview / all resources: https://developers.google.com/youtube/v3/docs
 - Videos: https://developers.google.com/youtube/v3/docs/videos/list
 - Channels: https://developers.google.com/youtube/v3/docs/channels/list
+- Playlist items: https://developers.google.com/youtube/v3/docs/playlistItems/list
 - Video categories: https://developers.google.com/youtube/v3/docs/videoCategories/list
 - Comment threads: https://developers.google.com/youtube/v3/docs/commentThreads/list

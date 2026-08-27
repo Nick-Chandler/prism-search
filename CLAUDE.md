@@ -10,18 +10,19 @@ Currently this repo only contains the YouTube Data API v3 fetching layer (`featu
 
 ## Commands
 
-There is no build step or test suite yet — scripts are run directly.
+There is no build step yet — scripts are run directly.
 
 - Install dependencies: `pip install -r requirements.txt`
-- Run the smoke test (from the project root): `python test.py`
+- Run the unit test suite: `pytest`
+- Run the manual smoke test (from the project root): `python -m scripts.test`
 - All fetches require `YOUTUBE_API_KEY` set in the environment (read via `os.environ["YOUTUBE_API_KEY"]`)
 - Type checking: basedpyright, configured in `pyproject.toml` (`reportUnusedCallResult` disabled)
 
 ## Structure
 
 - `yt_api/` — the YouTube Data API v3 fetching layer. See `yt_api/CLAUDE.md` for per-file usage, run commands, and the shared fetcher pattern.
-- `test.py` — a manual smoke-test script (not pytest) that calls the fetchers and times the run with `time.perf_counter()`.
-- `data/` — JSON output written by the fetchers.
-- `scripts/` — mostly one-off/throwaway scripts, separate from the `yt_api/` fetching layer.
+- `tests/` — pytest unit tests for `yt_api/`, one file per module, mocking the network layer (no API key or real HTTP calls needed).
+- `data/` — JSON output written by the fetchers (gitignored).
+- `scripts/` — helper scripts run against the real API, separate from the `yt_api/` fetching layer. `scripts/test.py` is a manual smoke test (not pytest) that calls the fetchers against the real API and times the run with `time.perf_counter()`; run it with `python -m scripts.test` from the project root.
 
 This file holds general project info. Implementation-specific guidance lives in CLAUDE.md files within each subdirectory — this repo is starting that pattern with `yt_api/CLAUDE.md`, and future subdirectories should follow it rather than growing this file.

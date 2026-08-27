@@ -1,2 +1,6 @@
 [tool.basedpyright]
 reportUnusedCallResult = "none"
+typeCheckingMode = "basic"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
