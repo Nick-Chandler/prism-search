@@ -1,6 +1,6 @@
 import pytest
 
-from yt_api.videos import MAX_IDS_PER_REQUEST, get_videos
+from yt_api.fetch.videos import MAX_IDS_PER_REQUEST, get_videos
 
 
 def test_raises_when_ids_exceed_max_without_auto_batching():
@@ -17,7 +17,7 @@ def test_single_request_when_under_max(monkeypatch: pytest.MonkeyPatch):
         calls.append(ids)
         return [{"id": i} for i in ids]
 
-    monkeypatch.setattr("yt_api.videos._request_videos", fake_request_videos)
+    monkeypatch.setattr("yt_api.fetch.videos._request_videos", fake_request_videos)
 
     ids = ["a", "b", "c"]
     results = get_videos(ids, "fake-api-key", write_json=False)
@@ -33,7 +33,7 @@ def test_auto_batching_splits_ids_into_chunks(monkeypatch: pytest.MonkeyPatch):
         calls.append(ids)
         return [{"id": i} for i in ids]
 
-    monkeypatch.setattr("yt_api.videos._request_videos", fake_request_videos)
+    monkeypatch.setattr("yt_api.fetch.videos._request_videos", fake_request_videos)
 
     ids = [str(i) for i in range(MAX_IDS_PER_REQUEST + 10)]
     results = get_videos(ids, "fake-api-key", auto_batching=True, write_json=False)

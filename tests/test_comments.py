@@ -1,6 +1,6 @@
 import pytest
 
-from yt_api.comments import (
+from yt_api.fetch.comments import (
     MAX_RESULTS_PER_PAGE,
     PARTS,
     get_channel_comments,
@@ -24,7 +24,7 @@ def test_channel_comments_pages_until_num_comments_reached(monkeypatch: pytest.M
         max_results_seen.append(max_results)
         return [{"id": i} for i in range(max_results)], "next-token"
 
-    monkeypatch.setattr("yt_api.comments._request_comments_by_channel", fake_request)
+    monkeypatch.setattr("yt_api.fetch.comments._request_comments_by_channel", fake_request)
 
     results = get_channel_comments("channel-id", "fake-api-key", num_comments=332, write_json=False)
 
@@ -36,7 +36,7 @@ def test_channel_comments_stops_when_pages_run_out(monkeypatch: pytest.MonkeyPat
     def fake_request(client, channel_id, part_value, api_key, page_token, max_results, hl):
         return [{"id": i} for i in range(8)], None
 
-    monkeypatch.setattr("yt_api.comments._request_comments_by_channel", fake_request)
+    monkeypatch.setattr("yt_api.fetch.comments._request_comments_by_channel", fake_request)
 
     results = get_channel_comments("channel-id", "fake-api-key", num_comments=100, write_json=False)
 
@@ -52,7 +52,7 @@ def test_channel_comments_forwards_page_token(monkeypatch: pytest.MonkeyPatch):
             return [{"id": i} for i in range(100)], "token-1"
         return [{"id": i} for i in range(50)], None
 
-    monkeypatch.setattr("yt_api.comments._request_comments_by_channel", fake_request)
+    monkeypatch.setattr("yt_api.fetch.comments._request_comments_by_channel", fake_request)
 
     results = get_channel_comments("channel-id", "fake-api-key", num_comments=200, write_json=False)
 
@@ -67,7 +67,7 @@ def test_video_comments_pages_until_num_comments_reached(monkeypatch: pytest.Mon
         max_results_seen.append(max_results)
         return [{"id": i} for i in range(max_results)], "next-token"
 
-    monkeypatch.setattr("yt_api.comments._request_comments_by_video", fake_request)
+    monkeypatch.setattr("yt_api.fetch.comments._request_comments_by_video", fake_request)
 
     results = get_video_comments("video-id", "fake-api-key", num_comments=150, write_json=False)
 
@@ -79,7 +79,7 @@ def test_video_comments_stops_when_pages_run_out(monkeypatch: pytest.MonkeyPatch
     def fake_request(client, video_id, part_value, api_key, page_token, max_results, hl):
         return [{"id": i} for i in range(3)], None
 
-    monkeypatch.setattr("yt_api.comments._request_comments_by_video", fake_request)
+    monkeypatch.setattr("yt_api.fetch.comments._request_comments_by_video", fake_request)
 
     results = get_video_comments("video-id", "fake-api-key", num_comments=100, write_json=False)
 

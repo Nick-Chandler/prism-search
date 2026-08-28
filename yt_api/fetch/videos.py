@@ -4,9 +4,8 @@ from collections.abc import Iterable
 
 import httpx
 
+from yt_api.raw.videos import _request_videos
 from yt_api.utils import write_json as write_json_file
-
-ENDPOINT = "https://www.googleapis.com/youtube/v3/videos"
 
 PARTS = (
     "id",
@@ -19,27 +18,6 @@ PARTS = (
 )
 
 MAX_IDS_PER_REQUEST = 50
-
-
-def _request_videos(
-    client: httpx.Client,
-    ids: list[str],
-    part_value: str,
-    api_key: str,
-    hl: str | None,
-) -> list[dict[str, object]]:
-    """Call videos.list once for the given IDs. Does no batching or validation."""
-    params = {
-        "part": part_value,
-        "id": ",".join(ids),
-        "key": api_key,
-    }
-    if hl:
-        params["hl"] = hl
-
-    response = client.get(ENDPOINT, params=params)
-    response.raise_for_status()
-    return response.json().get("items", [])
 
 
 def get_videos(

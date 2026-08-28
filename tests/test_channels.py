@@ -1,6 +1,6 @@
 import pytest
 
-from yt_api.channels import (
+from yt_api.fetch.channels import (
     MAX_IDS_PER_REQUEST,
     MAX_RESULTS_PER_PAGE,
     UPLOADS_PARTS,
@@ -33,7 +33,7 @@ def test_single_request_for_channel_ids_under_max(monkeypatch: pytest.MonkeyPatc
         calls.append(ids)
         return [{"id": i} for i in ids]
 
-    monkeypatch.setattr("yt_api.channels._request_channels_by_id", fake_request)
+    monkeypatch.setattr("yt_api.fetch.channels._request_channels_by_id", fake_request)
 
     ids = ["a", "b"]
     results = get_channels("fake-api-key", channel_ids=ids, write_json=False)
@@ -49,7 +49,7 @@ def test_auto_batching_splits_channel_ids_into_chunks(monkeypatch: pytest.Monkey
         calls.append(ids)
         return [{"id": i} for i in ids]
 
-    monkeypatch.setattr("yt_api.channels._request_channels_by_id", fake_request)
+    monkeypatch.setattr("yt_api.fetch.channels._request_channels_by_id", fake_request)
 
     ids = [str(i) for i in range(MAX_IDS_PER_REQUEST + 5)]
     results = get_channels("fake-api-key", channel_ids=ids, auto_batching=True, write_json=False)
@@ -67,7 +67,7 @@ def test_handles_are_looked_up_one_at_a_time(monkeypatch: pytest.MonkeyPatch):
         calls.append(handle)
         return [{"id": handle}]
 
-    monkeypatch.setattr("yt_api.channels._request_channel_by_handle", fake_request)
+    monkeypatch.setattr("yt_api.fetch.channels._request_channel_by_handle", fake_request)
 
     handles = ["@one", "@two", "@three"]
     results = get_channels("fake-api-key", handles=handles, write_json=False)
@@ -98,13 +98,13 @@ def test_get_uploads_raises_when_both_channel_id_and_handle():
 
 def test_get_uploads_returns_flat_list(monkeypatch: pytest.MonkeyPatch):
     monkeypatch.setattr(
-        "yt_api.channels.get_channels", lambda *a, **k: [_channel("CH1", "UU1")]
+        "yt_api.fetch.channels.get_channels", lambda *a, **k: [_channel("CH1", "UU1")]
     )
 
     def fake_request(client, playlist_id, part_value, api_key, page_token, max_results):
         return [{"id": f"{playlist_id}-item"}], None
 
-    monkeypatch.setattr("yt_api.channels._request_playlist_items", fake_request)
+    monkeypatch.setattr("yt_api.fetch.channels._request_playlist_items", fake_request)
 
     result = get_uploads("fake-api-key", channel_id="CH1", write_json=False)
 
@@ -113,7 +113,7 @@ def test_get_uploads_returns_flat_list(monkeypatch: pytest.MonkeyPatch):
 
 def test_get_uploads_pagination_respects_num_videos(monkeypatch: pytest.MonkeyPatch):
     monkeypatch.setattr(
-        "yt_api.channels.get_channels", lambda *a, **k: [_channel("CH1", "UU1")]
+        "yt_api.fetch.channels.get_channels", lambda *a, **k: [_channel("CH1", "UU1")]
     )
 
     max_results_seen: list[int] = []
@@ -122,7 +122,7 @@ def test_get_uploads_pagination_respects_num_videos(monkeypatch: pytest.MonkeyPa
         max_results_seen.append(max_results)
         return [{"n": i} for i in range(max_results)], "next-token"
 
-    monkeypatch.setattr("yt_api.channels._request_playlist_items", fake_request)
+    monkeypatch.setattr("yt_api.fetch.channels._request_playlist_items", fake_request)
 
     result = get_uploads("fake-api-key", channel_id="CH1", num_videos=120, write_json=False)
 
@@ -132,7 +132,7 @@ def test_get_uploads_pagination_respects_num_videos(monkeypatch: pytest.MonkeyPa
 
 def test_get_uploads_stops_when_no_next_page_token(monkeypatch: pytest.MonkeyPatch):
     monkeypatch.setattr(
-        "yt_api.channels.get_channels", lambda *a, **k: [_channel("CH1", "UU1")]
+        "yt_api.fetch.channels.get_channels", lambda *a, **k: [_channel("CH1", "UU1")]
     )
 
     calls: list[str | None] = []
@@ -141,7 +141,7 @@ def test_get_uploads_stops_when_no_next_page_token(monkeypatch: pytest.MonkeyPat
         calls.append(page_token)
         return [{"n": 1}], None
 
-    monkeypatch.setattr("yt_api.channels._request_playlist_items", fake_request)
+    monkeypatch.setattr("yt_api.fetch.channels._request_playlist_items", fake_request)
 
     result = get_uploads("fake-api-key", channel_id="CH1", num_videos=500, write_json=False)
 
@@ -150,7 +150,7 @@ def test_get_uploads_stops_when_no_next_page_token(monkeypatch: pytest.MonkeyPat
 
 
 def test_get_uploads_raises_when_channel_not_found(monkeypatch: pytest.MonkeyPatch):
-    monkeypatch.setattr("yt_api.channels.get_channels", lambda *a, **k: [])
+    monkeypatch.setattr("yt_api.fetch.channels.get_channels", lambda *a, **k: [])
 
     with pytest.raises(ValueError):
         get_uploads("fake-api-key", channel_id="CH1", write_json=False)
@@ -158,7 +158,7 @@ def test_get_uploads_raises_when_channel_not_found(monkeypatch: pytest.MonkeyPat
 
 def test_get_uploads_raises_when_channel_has_no_uploads_playlist(monkeypatch: pytest.MonkeyPatch):
     monkeypatch.setattr(
-        "yt_api.channels.get_channels", lambda *a, **k: [_channel("CH1", None)]
+        "yt_api.fetch.channels.get_channels", lambda *a, **k: [_channel("CH1", None)]
     )
 
     with pytest.raises(ValueError):

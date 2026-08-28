@@ -1,7 +1,7 @@
 import httpx
 import pytest
 
-from yt_api.video_categories import PARTS, get_video_categories
+from yt_api.fetch.video_categories import PARTS, get_video_categories
 
 
 class FakeResponse:

@@ -6,32 +6,37 @@ This file provides guidance to Claude Code (claude.ai/code) when working with fi
 
 Run every module here with `-m` from the project root — not as a bare file path. Each file does an absolute intra-package import (`from yt_api.utils import ...`), which only resolves when the project root is on `sys.path` (e.g. via `-m`, or another script run from the root, like `python -m scripts.test`):
 
-- `python -m yt_api.videos`
-- `python -m yt_api.channels`
-- `python -m yt_api.comments`
-- `python -m yt_api.video_categories`
+- `python -m yt_api.fetch.videos`
+- `python -m yt_api.fetch.channels`
+- `python -m yt_api.fetch.comments`
+- `python -m yt_api.fetch.video_categories`
 
-`python yt_api/videos.py` (or any of the others, run as a bare path) fails with `ModuleNotFoundError: No module named 'yt_api'`.
+`python yt_api/fetch/videos.py` (or any of the others, run as a bare path) fails with `ModuleNotFoundError: No module named 'yt_api'`.
 
-## Shared fetcher pattern
+## Two-layer structure
 
-`videos.py`, `channels.py`, `comments.py`, and `video_categories.py` each wrap one YouTube Data API v3 `list` endpoint and follow the same shape — mirror this when adding a new resource fetcher (e.g. playlists). (`channels.py` is a deliberate exception: its `get_uploads` also wraps `playlistItems.list`, because it's built on top of `get_channels` rather than being a standalone resource.)
+- `yt_api/raw/` — one "dumb" function per HTTP call: no batching, pagination, or validation, just params in and parsed JSON out. Takes an already-open `httpx.Client`.
+- `yt_api/fetch/` — the public entry points. Own validation, batching/pagination, input normalization (e.g. channel ID vs. handle), print a one-line result count, and (when `write_json=True`, the default) call `yt_api/utils.py:write_json()` to dump results to `data/<file>.json`.
 
-- `PARTS` — tuple of API `part` values requested by default, passed through as the `parts` kwarg
-- `_request_<resource>...(client, ..., part_value, api_key[, hl])` — "dumb" single HTTP call, no batching/pagination/validation, takes an already-open `httpx.Client` (`hl` is omitted where the endpoint doesn't support it, e.g. `_request_playlist_items`)
-- `get_<resource>...()` — the public entry point. Owns validation and batching/pagination, prints a one-line result count, and (when `write_json=True`, the default) calls `yt_api/utils.py:write_json()` to dump results to `data/<file>.json`
-- The `write_json` import from `utils.py` is aliased to `write_json_file` in every file (`from yt_api.utils import write_json as write_json_file`) — each `get_*` function also has its own `write_json: bool` kwarg, so importing it under the same name would shadow that parameter inside the function body
+`fetch/` modules import their `_request_*` helpers from the matching `raw/` module. `raw/videos.py` ↔ `fetch/videos.py`, `raw/channels.py` ↔ `fetch/channels.py`, `raw/comments.py` ↔ `fetch/comments.py`. `video_categories.py` has no `raw/` counterpart — its single request has no batching/pagination logic to separate out, so it lives entirely in `fetch/video_categories.py` (call still inlined, as before).
+
+`videos.py`, `channels.py`, `comments.py`, and `video_categories.py` each wrap one YouTube Data API v3 `list` endpoint and follow the same shape — mirror this when adding a new resource fetcher (e.g. playlists). (`channels.py` is a deliberate exception: its `get_uploads` also wraps `playlistItems.list`, because it's built on top of `get_channels` rather than being a standalone resource — both the `_request_playlist_items` helper and the endpoint constant live in `raw/channels.py` alongside the channel-lookup helpers.)
+
+- `PARTS` — tuple of API `part` values requested by default, passed through as the `parts` kwarg. Lives in `fetch/`.
+- `_request_<resource>...(client, ..., part_value, api_key[, hl])` — "dumb" single HTTP call, no batching/pagination/validation, takes an already-open `httpx.Client` (`hl` is omitted where the endpoint doesn't support it, e.g. `_request_playlist_items`). Lives in `raw/`.
+- `get_<resource>...()` — the public entry point. Owns validation and batching/pagination, prints a one-line result count, and (when `write_json=True`, the default) calls `yt_api/utils.py:write_json()` to dump results to `data/<file>.json`. Lives in `fetch/`.
+- The `write_json` import from `utils.py` is aliased to `write_json_file` in every `fetch/` file (`from yt_api.utils import write_json as write_json_file`) — each `get_*` function also has its own `write_json: bool` kwarg, so importing it under the same name would shadow that parameter inside the function body
 
 ## Per-file usage
 
-### videos.py
+### fetch/videos.py (raw/videos.py)
 
 `get_videos(video_ids, api_key, *, parts=PARTS, hl=None, timeout=10.0, write_json=True, auto_batching=False)`
 
 - `MAX_IDS_PER_REQUEST = 50`. `auto_batching=False` (default) raises `ValueError` if you pass more than 50 IDs; `auto_batching=True` splits into chunks of 50 and issues one request per chunk.
 - Writes to `data/videos.json`.
 
-### channels.py
+### fetch/channels.py (raw/channels.py)
 
 `get_channels(api_key, *, channel_ids=None, handles=None, parts=PARTS, hl=None, timeout=10.0, write_json=True, auto_batching=False)`
 
@@ -50,7 +55,7 @@ Run every module here with `-m` from the project root — not as a bare file pat
 - Output is a flat list of playlist items, written to `data/uploads.json`.
 - `UPLOADS_PARTS = ("snippet", "contentDetails")`; entries for deleted/private videos are left in.
 
-### comments.py
+### fetch/comments.py (raw/comments.py)
 
 Two entry points, both returning **top-level comments only** (`PARTS = ("snippet",)` — no `replies` part, so replies aren't fetched):
 
@@ -59,7 +64,7 @@ Two entry points, both returning **top-level comments only** (`PARTS = ("snippet
 - Both page through results via `nextPageToken`, requesting `min(MAX_RESULTS_PER_PAGE, num_comments - len(results))` per page (`MAX_RESULTS_PER_PAGE = 100`, the API's per-page cap), until `num_comments` is reached or the API runs out of pages — e.g. `num_comments=332` makes three 100-comment calls plus one 32-comment call.
 - Both write to `data/comment_threads.json` — calling one after the other overwrites the file rather than merging.
 
-### video_categories.py
+### fetch/video_categories.py (no raw/ counterpart)
 
 `get_video_categories(api_key, *, region_code="US", hl="en", parts=PARTS, timeout=10.0, write_json=True)`
 
@@ -73,7 +78,7 @@ Two entry points, both returning **top-level comments only** (`PARTS = ("snippet
 
 ## Tests
 
-`../tests/` (one file per module: `test_videos.py`, `test_channels.py`, `test_comments.py`, `test_video_categories.py`, `test_utils.py`) covers the "smart" logic in each `get_*` function — validation, batching, and pagination — by monkeypatching the `_request_<resource>...` functions to return canned data instead of hitting the network. Since `video_categories.py` has no `_request_*` helper (the call is inlined), its tests monkeypatch `httpx.Client.get` directly instead.
+`../tests/` (one file per module: `test_videos.py`, `test_channels.py`, `test_comments.py`, `test_video_categories.py`, `test_utils.py`) covers the "smart" logic in each `get_*` function — validation, batching, and pagination — by monkeypatching the `_request_<resource>...` functions (imported into the `fetch/` module, so tests patch e.g. `yt_api.fetch.channels._request_channels_by_id`, not the `raw/` module) to return canned data instead of hitting the network. Since `video_categories.py` has no `_request_*` helper (the call is inlined), its tests monkeypatch `httpx.Client.get` directly instead.
 
 `test_channels.py` also monkeypatches `get_channels` itself for the `get_uploads` tests, since `get_uploads` is layered on top of `get_channels` rather than calling a `_request_*` helper directly.
 
