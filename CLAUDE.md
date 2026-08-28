@@ -22,7 +22,7 @@ There is no build step yet — scripts are run directly.
 
 ## Structure
 
-- `yt_api/` — the YouTube Data API v3 fetching layer. See `yt_api/CLAUDE.md` for per-file usage, run commands, and the shared fetcher pattern.
+- `yt_api/` — the YouTube Data API v3 fetching layer. See `yt_api/CLAUDE.md` for run commands, the layer map, and which of `raw/`, `fetch/`, `creator/` to look in — each of those has its own CLAUDE.md with per-file usage.
 - `tests/` — pytest unit tests for `yt_api/`, one file per module, mocking the network layer (no API key or real HTTP calls needed).
 - `data/` — JSON output written by the fetchers (gitignored).
 - `scripts/` — helper scripts run against the real API, separate from the `yt_api/` fetching layer. `scripts/test.py` is a manual smoke test (not pytest) that calls the fetchers against the real API and times the run with `time.perf_counter()`; run it with `python -m scripts.test` from the project root.
