@@ -26,6 +26,18 @@ at all (the channel filter only ever supports `time`) or should just default to 
 If relevance ordering matters, the workaround is to fetch per-video via `get_video_comments`,
 where `order=relevance` genuinely works.
 
+## `creator.py` and `Creator_obj.py` duplicate the same fetching logic
+
+`get_creator` (`yt_api/creator/creator.py`) and `Creator.__init__`
+(`yt_api/creator/Creator_obj.py`) are parallel implementations of the same collection — neither
+calls the other. Any change to the validation guards, the kwarg defaults, or the fetch sequence
+has to be made in **both** files, and both have their own test file.
+
+The `comments_rel` guard below is the live example: it exists twice, with the same message.
+
+Decide eventually whether to retire one (most likely `creator.py`, with `get_creator` becoming
+`Creator(...).to_dict()`) or keep them genuinely independent.
+
 ## Avoid the redundant channel lookup in `get_creator`
 
 `yt_api/creator/creator.py:get_creator` resolves the channel once for its metadata, then calls
