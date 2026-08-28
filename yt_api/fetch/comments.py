@@ -11,6 +11,8 @@ PARTS = ("snippet",)
 
 MAX_RESULTS_PER_PAGE = 100
 
+ORDERS = ("relevance", "time")
+
 
 def get_channel_comments(
     channel_id: str,
@@ -18,6 +20,7 @@ def get_channel_comments(
     *,
     num_comments: int = 100,
     parts: Iterable[str] = PARTS,
+    order: str = "relevance",
     hl: str | None = None,
     timeout: float = 10.0,
     write_json: bool = True,
@@ -28,14 +31,20 @@ def get_channel_comments(
     videos published by the channel, via the API's
     ``allThreadsRelatedToChannelId`` filter — no video IDs needed.
 
+    ``order`` is the API's sort order — ``"relevance"`` (default) or
+    ``"time"`` (newest first).
+
     Pages through results (``maxResults`` per page is capped at
     MAX_RESULTS_PER_PAGE by the API) until num_comments is reached or
     ``nextPageToken`` is exhausted, whichever comes first. For example,
     num_comments=332 makes three calls for 100 comments plus one call
     for 32.
 
-    Raises httpx.HTTPStatusError on a non-2xx response.
+    Raises ValueError on an unknown order, httpx.HTTPStatusError on a non-2xx response.
     """
+    if order not in ORDERS:
+        raise ValueError(f"order must be one of {ORDERS}, got {order!r}")
+
     part_value = ",".join(parts)
     results: list[dict[str, object]] = []
 
@@ -44,7 +53,7 @@ def get_channel_comments(
         while len(results) < num_comments:
             max_results = min(MAX_RESULTS_PER_PAGE, num_comments - len(results))
             items, page_token = _request_comments_by_channel(
-                client, channel_id, part_value, api_key, page_token, max_results, hl
+                client, channel_id, part_value, api_key, page_token, max_results, hl, order
             )
             results.extend(items)
             if not page_token:
