@@ -1,6 +1,12 @@
 import pytest
 
-from yt_api.fetch.videos import MAX_IDS_PER_REQUEST, get_videos
+from yt_api.fetch.videos import (
+    COMMENT_PARTS,
+    COMMENTS_MAX_RESULTS_PER_PAGE,
+    MAX_IDS_PER_REQUEST,
+    get_video_comments,
+    get_videos,
+)
 
 
 def test_raises_when_ids_exceed_max_without_auto_batching():
@@ -42,3 +48,38 @@ def test_auto_batching_splits_ids_into_chunks(monkeypatch: pytest.MonkeyPatch):
     assert len(calls[0]) == MAX_IDS_PER_REQUEST
     assert len(calls[1]) == 10
     assert len(results) == len(ids)
+
+
+def test_comment_parts_is_snippet_only():
+    """Only top-level comments are fetched — no `replies` part."""
+    assert COMMENT_PARTS == ("snippet",)
+
+
+def test_comments_max_results_per_page_is_100():
+    assert COMMENTS_MAX_RESULTS_PER_PAGE == 100
+
+
+def test_video_comments_pages_until_num_comments_reached(monkeypatch: pytest.MonkeyPatch):
+    max_results_seen: list[int] = []
+
+    def fake_request(client, video_id, part_value, api_key, page_token, max_results, hl):
+        max_results_seen.append(max_results)
+        return [{"id": i} for i in range(max_results)], "next-token"
+
+    monkeypatch.setattr("yt_api.fetch.videos._request_comments_by_video", fake_request)
+
+    results = get_video_comments("video-id", "fake-api-key", num_comments=150, write_json=False)
+
+    assert max_results_seen == [100, 50]
+    assert len(results) == 150
+
+
+def test_video_comments_stops_when_pages_run_out(monkeypatch: pytest.MonkeyPatch):
+    def fake_request(client, video_id, part_value, api_key, page_token, max_results, hl):
+        return [{"id": i} for i in range(3)], None
+
+    monkeypatch.setattr("yt_api.fetch.videos._request_comments_by_video", fake_request)
+
+    results = get_video_comments("video-id", "fake-api-key", num_comments=100, write_json=False)
+
+    assert len(results) == 3

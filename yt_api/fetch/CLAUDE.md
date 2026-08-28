@@ -30,11 +30,18 @@ Common kwargs across every `get_*`: `parts=PARTS`, `hl=None`, `timeout=10.0`, `w
 - `MAX_IDS_PER_REQUEST = 50`. `auto_batching=False` (default) raises `ValueError` if you pass more than 50 IDs; `auto_batching=True` splits into chunks of 50 and issues one request per chunk.
 - Writes to `data/videos.json`.
 
+`get_video_comments(video_id, api_key, *, num_comments=100, parts=COMMENT_PARTS, hl=None, timeout=10.0, write_json=True)`
+
+- Wraps `commentThreads.list` (`raw/comments.py`) rather than `videos.list` — it lives here because it's keyed on a video ID. Uses the `videoId` filter for a single video; no `order` param, so it always gets the API default.
+- Returns **top-level comments only** (`COMMENT_PARTS = ("snippet",)` — no `replies` part).
+- Pages as described under "Comment pagination" below. Writes to `data/comment_threads.json`.
+
 ### channels.py (`raw/channels.py`)
 
-Two entry points. `channels.py` is a deliberate exception to "one module per resource" — its
+Three entry points. `channels.py` is a deliberate exception to "one module per resource" — its
 `get_uploads` also wraps `playlistItems.list`, because it's built on top of `get_channels` rather
-than being a standalone resource.
+than being a standalone resource, and `get_channel_comments` wraps `commentThreads.list` because
+it's keyed on a channel ID.
 
 `get_channels(api_key, *, channel_ids=None, handles=None, parts=PARTS, hl=None, timeout=10.0, write_json=True, auto_batching=False)`
 
@@ -49,28 +56,29 @@ than being a standalone resource.
 - Returns up to `num_videos` upload entries from that channel's auto-generated "uploads" playlist (`contentDetails.relatedPlaylists.uploads`).
 - Calls `get_channels(..., write_json=False)` internally to resolve the channel, so it does **not** rewrite `data/channels.json`.
 - Raises `ValueError` if the channel doesn't resolve or has no uploads playlist.
-- Pages `playlistItems.list` via `nextPageToken` with the same accumulation loop as `comments.py` (`MAX_RESULTS_PER_PAGE = 50`, the API's per-page cap for this endpoint). `playlistItems.list` takes no `hl`.
+- Pages `playlistItems.list` via `nextPageToken` with the same accumulation loop as the comment fetchers (`MAX_RESULTS_PER_PAGE = 50`, the API's per-page cap for this endpoint). `playlistItems.list` takes no `hl`.
 - Output is a flat list of playlist items, written to `data/uploads.json`.
 - `UPLOADS_PARTS = ("snippet", "contentDetails")`; entries for deleted/private videos are left in.
 
-### comments.py (`raw/comments.py`)
+`get_channel_comments(channel_id, api_key, *, num_comments=100, parts=COMMENT_PARTS, order="relevance", hl=None, timeout=10.0, write_json=True)`
 
-Two entry points, both returning **top-level comments only** (`PARTS = ("snippet",)` — no `replies`
-part, so replies aren't fetched):
-
-`get_channel_comments(channel_id, api_key, *, num_comments=100, parts=PARTS, order="relevance", hl=None, timeout=10.0, write_json=True)`
-
-- Uses the `allThreadsRelatedToChannelId` filter, which covers comments on the channel itself plus comments on all of its videos. No video ID needed.
+- Wraps `commentThreads.list` (`raw/comments.py`), using the `allThreadsRelatedToChannelId` filter — covers comments on the channel itself plus comments on all of its videos. No video ID needed.
 - `order` is the API's sort order, one of `ORDERS = ("relevance", "time")` (raises `ValueError` otherwise); defaults to `"relevance"` (the API's own default is `"time"`).
-- Careful: that default currently 400s — the channel-wide filter rejects `order=relevance`. See `../../TODO.md`; `python -m yt_api.fetch.comments` and `scripts/test.py` are broken as they stand.
+- Careful: that default currently 400s — the channel-wide filter rejects `order=relevance`. See `../../TODO.md`; `scripts/test.py` is broken as it stands.
+- Pages as described under "Comment pagination" below. Writes to `data/comment_threads.json`.
 
-`get_video_comments(video_id, api_key, *, num_comments=100, parts=PARTS, hl=None, timeout=10.0, write_json=True)`
+### Comment pagination (`raw/comments.py`)
 
-- Uses the `videoId` filter for a single video. No `order` param — it always gets the API default.
+There is no `comments.py` here — `commentThreads.list` has two filters, and each entry point lives
+with the resource its ID belongs to: `get_channel_comments` in `channels.py`, `get_video_comments`
+in `videos.py`. Both modules define their own `COMMENT_PARTS = ("snippet",)` and
+`COMMENTS_MAX_RESULTS_PER_PAGE = 100` (named apart from the modules' own `PARTS` /
+`MAX_RESULTS_PER_PAGE`).
 
-Both:
+Both entry points:
 
-- Page through results via `nextPageToken`, requesting `min(MAX_RESULTS_PER_PAGE, num_comments - len(results))` per page (`MAX_RESULTS_PER_PAGE = 100`, the API's per-page cap), until `num_comments` is reached or the API runs out of pages — e.g. `num_comments=332` makes three 100-comment calls plus one 32-comment call.
+- Return **top-level comments only** — no `replies` part, so replies aren't fetched.
+- Page through results via `nextPageToken`, requesting `min(COMMENTS_MAX_RESULTS_PER_PAGE, num_comments - len(results))` per page (100 is the API's per-page cap), until `num_comments` is reached or the API runs out of pages — e.g. `num_comments=332` makes three 100-comment calls plus one 32-comment call.
 - Write to `data/comment_threads.json` — calling one after the other overwrites the file rather than merging.
 
 ### video_categories.py (no `raw/` counterpart)
@@ -83,7 +91,7 @@ Both:
 
 ## Adding a new resource fetcher
 
-`videos.py`, `channels.py`, `comments.py`, and `video_categories.py` each wrap one YouTube Data API
-v3 `list` endpoint and follow the same shape — mirror it (e.g. for playlists): a `PARTS` tuple, a
+`videos.py`, `channels.py`, and `video_categories.py` each wrap a YouTube Data API v3 `list`
+endpoint and follow the same shape — mirror it (e.g. for playlists): a `PARTS` tuple, a
 `get_*` entry point here, a `_request_*` helper in `raw/`, and a `tests/test_<resource>.py` that
 patches the helper.

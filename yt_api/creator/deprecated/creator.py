@@ -1,7 +1,12 @@
-"""Fetch a creator's full profile — metadata, uploads, and comments — in one call."""
+"""Deprecated: fetch a creator's full profile — metadata, uploads, and comments — in one call.
 
-from yt_api.fetch.channels import get_channels, get_uploads
-from yt_api.fetch.comments import get_channel_comments
+Superseded by the ``Creator`` class in ``yt_api/creator/Creator.py``, which returns
+the same data as an object. Kept only until callers have moved over.
+"""
+
+import warnings
+
+from yt_api.fetch.channels import get_channel_comments, get_channels, get_uploads
 from yt_api.utils import write_json as write_json_file
 
 
@@ -31,7 +36,15 @@ def get_creator(
     Raises ValueError if neither/both of channel_id/handle are given, if
     comments_rel is non-zero, or if the channel doesn't resolve.
     Raises httpx.HTTPStatusError on a non-2xx response.
+
+    Deprecated — use ``yt_api.creator.Creator.Creator`` instead.
     """
+    warnings.warn(
+        "get_creator is deprecated; use yt_api.creator.Creator.Creator instead",
+        DeprecationWarning,
+        stacklevel=2,
+    )
+
     if (channel_id is None) == (handle is None):
         raise ValueError("pass exactly one of channel_id or handle")
 

@@ -9,6 +9,7 @@ from yt_api.raw.channels import (
     _request_channels_by_id,
     _request_playlist_items,
 )
+from yt_api.raw.comments import _request_comments_by_channel
 from yt_api.utils import write_json as write_json_file
 
 PARTS = (
@@ -25,8 +26,14 @@ PARTS = (
 # snippet -> title/description/position/resourceId.videoId; contentDetails -> videoId + videoPublishedAt
 UPLOADS_PARTS = ("snippet", "contentDetails")
 
+# commentThreads.list: top-level comments only — no `replies` part.
+COMMENT_PARTS = ("snippet",)
+
 MAX_IDS_PER_REQUEST = 50
 MAX_RESULTS_PER_PAGE = 50  # playlistItems.list per-page cap
+COMMENTS_MAX_RESULTS_PER_PAGE = 100  # commentThreads.list per-page cap
+
+ORDERS = ("relevance", "time")
 
 
 def get_channels(
@@ -110,7 +117,7 @@ def get_uploads(
     playlist ID, and pages ``playlistItems.list`` for it.
 
     Pages until num_videos is reached or ``nextPageToken`` is exhausted,
-    whichever comes first — same pattern as ``comments.py``.
+    whichever comes first — same pattern as ``get_channel_comments``.
 
     Raises ValueError if neither/both of channel_id/handle are given, if the
     channel doesn't resolve, or if it has no uploads playlist.
@@ -157,6 +164,58 @@ def get_uploads(
     if write_json:
         write_json_file(items, "uploads.json")
     return items
+
+
+def get_channel_comments(
+    channel_id: str,
+    api_key: str,
+    *,
+    num_comments: int = 100,
+    parts: Iterable[str] = COMMENT_PARTS,
+    order: str = "relevance",
+    hl: str | None = None,
+    timeout: float = 10.0,
+    write_json: bool = True,
+) -> list[dict[str, object]]:
+    """Return up to num_comments top-level comment threads related to the given channel.
+
+    This covers comments on the channel itself as well as comments on
+    videos published by the channel, via the API's
+    ``allThreadsRelatedToChannelId`` filter — no video IDs needed.
+
+    ``order`` is the API's sort order — ``"relevance"`` (default) or
+    ``"time"`` (newest first).
+
+    Pages through results (``maxResults`` per page is capped at
+    COMMENTS_MAX_RESULTS_PER_PAGE by the API) until num_comments is reached
+    or ``nextPageToken`` is exhausted, whichever comes first. For example,
+    num_comments=332 makes three calls for 100 comments plus one call
+    for 32.
+
+    Raises ValueError on an unknown order, httpx.HTTPStatusError on a non-2xx response.
+    """
+    if order not in ORDERS:
+        raise ValueError(f"order must be one of {ORDERS}, got {order!r}")
+
+    part_value = ",".join(parts)
+    results: list[dict[str, object]] = []
+
+    with httpx.Client(timeout=timeout) as client:
+        page_token: str | None = None
+        while len(results) < num_comments:
+            max_results = min(COMMENTS_MAX_RESULTS_PER_PAGE, num_comments - len(results))
+            items, page_token = _request_comments_by_channel(
+                client, channel_id, part_value, api_key, page_token, max_results, hl, order
+            )
+            results.extend(items)
+            if not page_token:
+                break
+
+    print(f"got {len(results)} comment thread results")
+
+    if write_json:
+        write_json_file(results, "comment_threads.json")
+    return results
 
 
 if __name__ == "__main__":

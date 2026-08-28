@@ -1,7 +1,6 @@
 """A Creator object — one channel's metadata, uploads, and comments, collected on construction."""
 
-from yt_api.fetch.channels import get_channels, get_uploads
-from yt_api.fetch.comments import get_channel_comments
+from yt_api.fetch.channels import get_channel_comments, get_channels, get_uploads
 from yt_api.utils import write_json as write_json_file
 
 
@@ -13,6 +12,16 @@ def _str_field(source: object, *path: str) -> str:
             return ""
         current = current.get(key)
     return current if isinstance(current, str) else ""
+
+
+def _int_field(source: object, *path: str) -> int:
+    """Dig a count out of nested dicts — the API returns them as strings.
+
+    Returns 0 if the field is missing or non-numeric, which is how a channel
+    hiding its subscriber count shows up.
+    """
+    value = _str_field(source, *path)
+    return int(value) if value.isdigit() else 0
 
 
 class Creator:
@@ -110,6 +119,29 @@ class Creator:
     @property
     def description(self) -> str:
         return _str_field(self.channel, "snippet", "description")
+
+    @property
+    def created_date(self) -> str:
+        """The channel's creation date as ``YYYY-MM-DD`` — ``publishedAt`` without its time."""
+        return _str_field(self.channel, "snippet", "publishedAt")[:10]
+
+    @property
+    def thumbnail_url(self) -> str:
+        """The channel avatar. ``default`` is the 88x88 of default/medium/high."""
+        return _str_field(self.channel, "snippet", "thumbnails", "default", "url")
+
+    @property
+    def subscriber_count(self) -> int:
+        """0 when the channel hides it; the API rounds it to 3 significant figures."""
+        return _int_field(self.channel, "statistics", "subscriberCount")
+
+    @property
+    def view_count(self) -> int:
+        return _int_field(self.channel, "statistics", "viewCount")
+
+    @property
+    def video_count(self) -> int:
+        return _int_field(self.channel, "statistics", "videoCount")
 
     @property
     def video_titles(self) -> list[str]:

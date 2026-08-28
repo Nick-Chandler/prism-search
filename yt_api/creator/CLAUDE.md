@@ -23,31 +23,32 @@ Shared behaviour of both modules below — they take the same kwargs and the sam
 
 ## Two parallel implementations
 
-`creator.py` and `Creator_obj.py` are the **same collection written twice** — a function returning a
+`deprecated/creator.py` and `Creator.py` are the **same collection written twice** — a function returning a
 dict, and an object. Neither imports the other; they are deliberate duplicates, not wrapper and
 wrappee. Guards, defaults, and the fetch sequence have to be changed in **both**, and both have
-their own test file. `../../TODO.md` tracks retiring one (most likely `creator.py`, with
+their own test file. `../../TODO.md` tracks retiring one (most likely `deprecated/creator.py`, with
 `get_creator` becoming `Creator(...).to_dict()`).
 
 Both write `data/creator.json`, so whichever ran last wins.
 
 ## Per-file
 
-### creator.py
+### deprecated/creator.py
 
 `get_creator(api_key, *, channel_id=None, handle=None, num_uploads=50, comments_rel=0, comments_rec=100, timeout=10.0, write_json=True)`
 
 - The only public entry point outside `fetch/`. Returns the dict described above.
-- Run it with `python -m yt_api.creator.creator` (the `__main__` block fetches `@Agent00`).
+- Run it with `python -m yt_api.creator.deprecated.creator` (the `__main__` block fetches `@Agent00`).
+- Calling `get_creator` raises a `DeprecationWarning` — use `Creator` instead.
 
-### Creator_obj.py
+### Creator.py
 
 `Creator(api_key, *, channel_id=None, handle=None, num_uploads=50, comments_rel=0, comments_rec=100, timeout=10.0, write_json=True)`
 
 - Same data, wrapped in an object. **`__init__` does the fetching** — constructing a `Creator` makes the API calls and returns a populated instance.
 - Attributes: `id` (resolved channel ID), `channel`, `uploads`, `comments` (the `{"relevance": [...], "time": [...]}` dict).
-- Accessors for the fields the LLM step will want: `title`, `description`, `video_titles`. All built on the module-level `_str_field(source, *path)` helper, which walks nested dicts and returns `""` if any step is missing, so raw-API gaps degrade instead of raising. `video_titles` drops empty titles, which is how `playlistItems` placeholders for deleted/private videos show up.
+- Accessors for the fields the LLM step will want: `title`, `description`, `video_titles`, `created_date` (`snippet.publishedAt` truncated to `YYYY-MM-DD`), `thumbnail_url` (the channel avatar — `snippet.thumbnails` offers `default`/`medium`/`high`; we take the 88x88 `default`), plus the `statistics` counts `subscriber_count`, `view_count`, `video_count`. Built on the module-level `_str_field(source, *path)` helper, which walks nested dicts and returns `""` if any step is missing, so raw-API gaps degrade instead of raising. The count properties go through `_int_field`, which parses `_str_field`'s result (the API returns counts as strings) and gives `0` when the field is missing or non-numeric — how a channel hiding its subscriber count shows up. YouTube also rounds `subscriberCount` to 3 significant figures. `video_titles` drops empty titles, which is how `playlistItems` placeholders for deleted/private videos show up.
 - `to_dict()` returns the same shape `get_creator` does, and is what gets written to `data/creator.json`. `__repr__` gives `Creator(id=..., title=..., uploads=N, comments=N)`.
-- Run it with `python -m yt_api.creator.Creator_obj`.
+- Run it with `python -m yt_api.creator.Creator`.
 
-New derived or computed fields belong here as properties over `_str_field`, not in `creator.py`.
+New derived or computed fields belong here as properties over `_str_field` / `_int_field`, not in `deprecated/creator.py`.

@@ -1,8 +1,7 @@
 import os
 import time
 
-from yt_api.fetch.channels import get_channels, get_uploads
-from yt_api.fetch.comments import get_channel_comments
+from yt_api.fetch.channels import get_channel_comments, get_channels, get_uploads
 from yt_api.fetch.videos import get_videos
 
 API_KEY = os.environ['YOUTUBE_API_KEY']

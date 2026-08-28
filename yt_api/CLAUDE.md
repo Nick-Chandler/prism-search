@@ -21,7 +21,9 @@ Rules of thumb for where a change belongs:
 - Combining several resources into one shape for the LLM step → `creator/`
 
 `fetch/` modules import their `_request_*` helpers from the matching `raw/` module: `raw/videos.py` ↔
-`fetch/videos.py`, `raw/channels.py` ↔ `fetch/channels.py`, `raw/comments.py` ↔ `fetch/comments.py`.
+`fetch/videos.py`, `raw/channels.py` ↔ `fetch/channels.py`. `raw/comments.py` is the exception —
+its two helpers are split across `fetch/channels.py` (channel-wide comments) and `fetch/videos.py`
+(per-video comments), since there is no `fetch/comments.py`.
 `fetch/video_categories.py` has no `raw/` counterpart — its single request has no batching/pagination
 logic to separate out, so the call stays inlined there.
 
@@ -33,10 +35,9 @@ root is on `sys.path` (e.g. via `-m`, or another script run from the root, like 
 
 - `python -m yt_api.fetch.videos`
 - `python -m yt_api.fetch.channels`
-- `python -m yt_api.fetch.comments`
 - `python -m yt_api.fetch.video_categories`
-- `python -m yt_api.creator.creator`
-- `python -m yt_api.creator.Creator_obj`
+- `python -m yt_api.creator.deprecated.creator`
+- `python -m yt_api.creator.Creator`
 
 `python yt_api/fetch/videos.py` (or any of the others, run as a bare path) fails with
 `ModuleNotFoundError: No module named 'yt_api'`.
@@ -59,8 +60,8 @@ text like translated titles isn't escaped) to `data/<filename>`, relative to the
 
 ## Tests
 
-`../tests/` has one file per module: `test_videos.py`, `test_channels.py`, `test_comments.py`,
-`test_video_categories.py`, `test_creator.py`, `test_creator_obj.py`, `test_utils.py`.
+`../tests/` has one file per module: `test_videos.py`, `test_channels.py`,
+`test_video_categories.py`, `test_creator.py`, `test_deprecated_creator.py`, `test_utils.py`.
 
 They cover the "smart" logic in each `get_*` function — validation, batching, pagination — by
 monkeypatching the layer below it to return canned data instead of hitting the network:
@@ -68,7 +69,7 @@ monkeypatching the layer below it to return canned data instead of hitting the n
 - Most `fetch/` tests patch the `_request_*` function **as imported into the `fetch/` module** (e.g. `yt_api.fetch.channels._request_channels_by_id`), not the `raw/` module.
 - `test_video_categories.py` patches `httpx.Client.get` directly, since that module has no `_request_*` helper.
 - `test_channels.py` patches `get_channels` itself for the `get_uploads` tests, since `get_uploads` is layered on top of it.
-- `test_creator.py` / `test_creator_obj.py` do the same for their whole module — they patch all three composed `get_*` functions as imported into `yt_api.creator.creator` / `yt_api.creator.Creator_obj`.
+- `test_creator.py` / `test_deprecated_creator.py` do the same for their whole module — they patch all three composed `get_*` functions as imported into `yt_api.creator.Creator` / `yt_api.creator.deprecated.creator`.
 
 This intentionally does not verify YouTube's actual response shape or field names — that's what
 running `scripts/test.py` against the real API is for. When adding a new resource fetcher, mirror

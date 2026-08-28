@@ -4,6 +4,7 @@ from collections.abc import Iterable
 
 import httpx
 
+from yt_api.raw.comments import _request_comments_by_video
 from yt_api.raw.videos import _request_videos
 from yt_api.utils import write_json as write_json_file
 
@@ -17,7 +18,11 @@ PARTS = (
     "localizations",
 )
 
+# commentThreads.list: top-level comments only — no `replies` part.
+COMMENT_PARTS = ("snippet",)
+
 MAX_IDS_PER_REQUEST = 50
+COMMENTS_MAX_RESULTS_PER_PAGE = 100  # commentThreads.list per-page cap
 
 
 def get_videos(
@@ -64,6 +69,47 @@ def get_videos(
 
     if write_json:
         write_json_file(results, "videos.json")
+    return results
+
+
+def get_video_comments(
+    video_id: str,
+    api_key: str,
+    *,
+    num_comments: int = 100,
+    parts: Iterable[str] = COMMENT_PARTS,
+    hl: str | None = None,
+    timeout: float = 10.0,
+    write_json: bool = True,
+) -> list[dict[str, object]]:
+    """Return up to num_comments top-level comment threads for the given video.
+
+    Pages through results (``maxResults`` per page is capped at
+    COMMENTS_MAX_RESULTS_PER_PAGE by the API) until num_comments is reached
+    or ``nextPageToken`` is exhausted, whichever comes first. For example,
+    num_comments=332 makes three calls for 100 comments plus one call
+    for 32.
+
+    Raises httpx.HTTPStatusError on a non-2xx response.
+    """
+    part_value = ",".join(parts)
+    results: list[dict[str, object]] = []
+
+    with httpx.Client(timeout=timeout) as client:
+        page_token: str | None = None
+        while len(results) < num_comments:
+            max_results = min(COMMENTS_MAX_RESULTS_PER_PAGE, num_comments - len(results))
+            items, page_token = _request_comments_by_video(
+                client, video_id, part_value, api_key, page_token, max_results, hl
+            )
+            results.extend(items)
+            if not page_token:
+                break
+
+    print(f"got {len(results)} comment thread results")
+
+    if write_json:
+        write_json_file(results, "comment_threads.json")
     return results
 
 
