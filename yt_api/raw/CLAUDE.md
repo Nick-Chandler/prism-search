@@ -54,9 +54,9 @@ Two calls that differ only in their filter param:
 - Filter is `allThreadsRelatedToChannelId`. Takes `order`; passes it straight through with no validation (`fetch/channels.py` checks it against `ORDERS`).
 - Note: `order=relevance` 400s against this filter — see `../../TODO.md`.
 
-`_request_comments_by_video(client, video_id, part_value, api_key, page_token, max_results, hl)` -> `(items, next_page_token)`
+`_request_comments_by_video(client, video_id, part_value, api_key, page_token, max_results, hl, order)` -> `(items, next_page_token)`
 
-- Filter is `videoId`. No `order` param at all — it always gets the API default.
+- Filter is `videoId`. Takes `order`; passes it straight through with no validation (`fetch/videos.py` checks it against `ORDERS`). Unlike the channel filter, `order=relevance` works here.
 
 ## Adding a new one
 

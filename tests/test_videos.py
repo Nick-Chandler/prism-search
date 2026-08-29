@@ -4,6 +4,7 @@ from yt_api.fetch.videos import (
     COMMENT_PARTS,
     COMMENTS_MAX_RESULTS_PER_PAGE,
     MAX_IDS_PER_REQUEST,
+    ORDERS,
     get_video_comments,
     get_videos,
 )
@@ -62,7 +63,7 @@ def test_comments_max_results_per_page_is_100():
 def test_video_comments_pages_until_num_comments_reached(monkeypatch: pytest.MonkeyPatch):
     max_results_seen: list[int] = []
 
-    def fake_request(client, video_id, part_value, api_key, page_token, max_results, hl):
+    def fake_request(client, video_id, part_value, api_key, page_token, max_results, hl, order):
         max_results_seen.append(max_results)
         return [{"id": i} for i in range(max_results)], "next-token"
 
@@ -75,7 +76,7 @@ def test_video_comments_pages_until_num_comments_reached(monkeypatch: pytest.Mon
 
 
 def test_video_comments_stops_when_pages_run_out(monkeypatch: pytest.MonkeyPatch):
-    def fake_request(client, video_id, part_value, api_key, page_token, max_results, hl):
+    def fake_request(client, video_id, part_value, api_key, page_token, max_results, hl, order):
         return [{"id": i} for i in range(3)], None
 
     monkeypatch.setattr("yt_api.fetch.videos._request_comments_by_video", fake_request)
@@ -83,3 +84,27 @@ def test_video_comments_stops_when_pages_run_out(monkeypatch: pytest.MonkeyPatch
     results = get_video_comments("video-id", "fake-api-key", num_comments=100, write_json=False)
 
     assert len(results) == 3
+
+
+def test_video_comments_defaults_to_relevance_order(monkeypatch: pytest.MonkeyPatch):
+    order_seen: list[str] = []
+
+    def fake_request(client, video_id, part_value, api_key, page_token, max_results, hl, order):
+        order_seen.append(order)
+        return [{"id": i} for i in range(3)], None
+
+    monkeypatch.setattr("yt_api.fetch.videos._request_comments_by_video", fake_request)
+
+    get_video_comments("video-id", "fake-api-key", write_json=False)
+    get_video_comments("video-id", "fake-api-key", order="time", write_json=False)
+
+    assert order_seen == ["relevance", "time"]
+
+
+def test_video_comments_raises_on_unknown_order():
+    with pytest.raises(ValueError):
+        get_video_comments("video-id", "fake-api-key", order="best", write_json=False)
+
+
+def test_orders_are_relevance_and_time():
+    assert ORDERS == ("relevance", "time")

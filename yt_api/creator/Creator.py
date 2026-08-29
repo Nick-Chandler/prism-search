@@ -149,6 +149,29 @@ class Creator:
         titles = (_str_field(item, "snippet", "title") for item in self.uploads)
         return [title for title in titles if title]
 
+    def describe(self) -> None:
+        """Print the channel's metadata, first 10 video titles, and first 10 comments per order."""
+        print(f"\n{self!r}")
+
+        print(f"\nid:          {self.id}")
+        print(f"channel title:       {self.title}")
+        print(f"channel description: {self.description[:200]}")
+        print(f"channel created:     {self.created_date}")
+        print(f"thumbnail url:   {self.thumbnail_url}")
+        print(f"subscribers: {self.subscriber_count:,}")
+        print(f"total videos:      {self.video_count:,}")
+        print(f"total views:       {self.view_count:,}")
+
+        print(f"\nvideo titles ({len(self.video_titles)}):")
+        for title in self.video_titles[:10]:
+            print(f"  - {title}")
+
+        for order, threads in self.comments.items():
+            print(f"\n{order} comments ({len(threads)}):")
+            for thread in threads[:10]:
+                text = _str_field(thread, "snippet", "topLevelComment", "snippet", "textOriginal")
+                print(f"  - {text[:100]}")
+
     def to_dict(self) -> dict[str, object]:
         """The same shape get_creator returns, and what's written to creator.json."""
         return {"channel": self.channel, "uploads": self.uploads, "comments": self.comments}

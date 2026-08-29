@@ -44,12 +44,14 @@ def _request_comments_by_video(
     page_token: str | None,
     max_results: int,
     hl: str | None,
+    order: str,
 ) -> tuple[list[dict[str, object]], str | None]:
     """Call commentThreads.list once for the given video. Does no pagination or validation."""
     params = {
         "part": part_value,
         "videoId": video_id,
         "maxResults": max_results,
+        "order": order,
         "key": api_key,
     }
     if page_token:

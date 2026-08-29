@@ -24,6 +24,8 @@ COMMENT_PARTS = ("snippet",)
 MAX_IDS_PER_REQUEST = 50
 COMMENTS_MAX_RESULTS_PER_PAGE = 100  # commentThreads.list per-page cap
 
+ORDERS = ("relevance", "time")
+
 
 def get_videos(
     video_ids: Iterable[str],
@@ -78,11 +80,15 @@ def get_video_comments(
     *,
     num_comments: int = 100,
     parts: Iterable[str] = COMMENT_PARTS,
+    order: str = "relevance",
     hl: str | None = None,
     timeout: float = 10.0,
     write_json: bool = True,
 ) -> list[dict[str, object]]:
     """Return up to num_comments top-level comment threads for the given video.
+
+    ``order`` is the API's sort order — ``"relevance"`` (default) or
+    ``"time"`` (newest first).
 
     Pages through results (``maxResults`` per page is capped at
     COMMENTS_MAX_RESULTS_PER_PAGE by the API) until num_comments is reached
@@ -90,8 +96,11 @@ def get_video_comments(
     num_comments=332 makes three calls for 100 comments plus one call
     for 32.
 
-    Raises httpx.HTTPStatusError on a non-2xx response.
+    Raises ValueError on an unknown order, httpx.HTTPStatusError on a non-2xx response.
     """
+    if order not in ORDERS:
+        raise ValueError(f"order must be one of {ORDERS}, got {order!r}")
+
     part_value = ",".join(parts)
     results: list[dict[str, object]] = []
 
@@ -100,7 +109,7 @@ def get_video_comments(
         while len(results) < num_comments:
             max_results = min(COMMENTS_MAX_RESULTS_PER_PAGE, num_comments - len(results))
             items, page_token = _request_comments_by_video(
-                client, video_id, part_value, api_key, page_token, max_results, hl
+                client, video_id, part_value, api_key, page_token, max_results, hl, order
             )
             results.extend(items)
             if not page_token:

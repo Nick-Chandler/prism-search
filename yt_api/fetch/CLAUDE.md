@@ -30,9 +30,10 @@ Common kwargs across every `get_*`: `parts=PARTS`, `hl=None`, `timeout=10.0`, `w
 - `MAX_IDS_PER_REQUEST = 50`. `auto_batching=False` (default) raises `ValueError` if you pass more than 50 IDs; `auto_batching=True` splits into chunks of 50 and issues one request per chunk.
 - Writes to `data/videos.json`.
 
-`get_video_comments(video_id, api_key, *, num_comments=100, parts=COMMENT_PARTS, hl=None, timeout=10.0, write_json=True)`
+`get_video_comments(video_id, api_key, *, num_comments=100, parts=COMMENT_PARTS, order="relevance", hl=None, timeout=10.0, write_json=True)`
 
-- Wraps `commentThreads.list` (`raw/comments.py`) rather than `videos.list` — it lives here because it's keyed on a video ID. Uses the `videoId` filter for a single video; no `order` param, so it always gets the API default.
+- Wraps `commentThreads.list` (`raw/comments.py`) rather than `videos.list` — it lives here because it's keyed on a video ID. Uses the `videoId` filter for a single video.
+- `order` is the API's sort order, one of `ORDERS = ("relevance", "time")` (raises `ValueError` otherwise); defaults to `"relevance"`. Unlike the channel-wide filter, `videoId` accepts `order=relevance` fine — it's the API's own default here.
 - Returns **top-level comments only** (`COMMENT_PARTS = ("snippet",)` — no `replies` part).
 - Pages as described under "Comment pagination" below. Writes to `data/comment_threads.json`.
 
