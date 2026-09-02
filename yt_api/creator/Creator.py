@@ -1,6 +1,7 @@
 """A Creator object — one channel's metadata, uploads, and comments, collected on construction."""
 
-from yt_api.fetch.channels import get_channel_comments, get_channels, get_uploads
+from yt_api.creator.components.Uploads.Uploads import Uploads
+from yt_api.fetch.channels import get_channel_comments, get_channels
 from yt_api.utils import write_json as write_json_file
 
 
@@ -81,12 +82,11 @@ class Creator:
         self.id = resolved_id
         self.channel = channel
 
-        self.uploads = get_uploads(
+        self.uploads = Uploads(
+            resolved_id,
             api_key,
-            channel_id=resolved_id,
-            num_videos=num_uploads,
+            num_uploads=num_uploads,
             timeout=timeout,
-            write_json=False,
         )
 
         counts = {"relevance": comments_rel, "time": comments_rec}
@@ -146,8 +146,7 @@ class Creator:
     @property
     def video_titles(self) -> list[str]:
         """Upload titles, skipping placeholder entries for deleted/private videos."""
-        titles = (_str_field(item, "snippet", "title") for item in self.uploads)
-        return [title for title in titles if title]
+        return self.uploads.titles
 
     def describe(self) -> None:
         """Print the channel's metadata, first 10 video titles, and first 10 comments per order."""
@@ -174,7 +173,11 @@ class Creator:
 
     def to_dict(self) -> dict[str, object]:
         """The same shape get_creator returns, and what's written to creator.json."""
-        return {"channel": self.channel, "uploads": self.uploads, "comments": self.comments}
+        return {
+            "channel": self.channel,
+            "uploads": self.uploads.to_dict(),
+            "comments": self.comments,
+        }
 
     def __repr__(self) -> str:
         total_comments = sum(len(threads) for threads in self.comments.values())

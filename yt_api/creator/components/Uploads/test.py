@@ -9,7 +9,7 @@ import sys
 
 from yt_api.creator.components.Uploads.Uploads import Uploads
 from yt_api.creator.components.Uploads.selectors import first_n
-from yt_api.fetch.channels import get_uploads
+from yt_api.fetch.channels import get_channels
 
 # Titles and comments contain emoji; this console defaults to cp1252.
 if isinstance(sys.stdout, io.TextIOWrapper):
@@ -18,8 +18,8 @@ if isinstance(sys.stdout, io.TextIOWrapper):
 API_KEY = os.environ["YOUTUBE_API_KEY"]
 HANDLE = "@Agent00"
 
-items = get_uploads(API_KEY, handle=HANDLE, num_videos=10, write_json=False)
-uploads = Uploads(items, API_KEY)
+channel_id = get_channels(API_KEY, handles=[HANDLE], write_json=False)[0]["id"]
+uploads = Uploads(channel_id, API_KEY, num_uploads=10)
 print(uploads)
 
 # Indexing and iteration yield a Video per upload.

@@ -4,6 +4,7 @@ from collections.abc import Iterable, Iterator
 
 import httpx
 
+from yt_api.fetch.channels import get_uploads
 from yt_api.fetch.videos import PARTS as VIDEO_PARTS
 from yt_api.fetch.videos import get_video_comments, get_videos
 
@@ -85,11 +86,12 @@ class Video:
 
 
 class Uploads:
-    """A channel's uploads, built from the ``playlistItem`` list ``get_uploads`` returns.
+    """A channel's uploads for one ``channel_id``, collected on construction.
 
-    ``__init__`` always pulls the fuller ``videos.list`` resource for every upload
-    in one batched call. Comments are opt-in and selective: call ``add_comments``
-    with the video IDs you want, typically built from the ``selectors`` helpers.
+    ``__init__`` calls ``get_uploads`` for the channel, then always pulls the
+    fuller ``videos.list`` resource for every upload in one batched call. Comments
+    are opt-in and selective: call ``add_comments`` with the video IDs you want,
+    typically built from the ``selectors`` helpers.
 
     Indexing and iteration yield a ``Video`` per upload, stitching the
     playlistItem, its resource, and any fetched comments into one value.
@@ -108,12 +110,20 @@ class Uploads:
 
     def __init__(
         self,
-        playlist_items: list[dict[str, object]],
+        channel_id: str,
         api_key: str,
         *,
+        num_uploads: int = 100,
         drop_livestreams: bool = True,
         timeout: float = 10.0,
     ) -> None:
+        playlist_items = get_uploads(
+            api_key,
+            channel_id=channel_id,
+            num_videos=num_uploads,
+            timeout=timeout,
+            write_json=False,
+        )
         self.all_items = playlist_items
         self.items = playlist_items
         self._api_key = api_key

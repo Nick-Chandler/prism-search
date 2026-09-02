@@ -47,8 +47,15 @@ def _patch_all(
         )
         return [{"n": i} for i in range(num_comments)]
 
-    monkeypatch.setattr("yt_api.creator.Creator.get_uploads", fake_uploads)
     monkeypatch.setattr("yt_api.creator.Creator.get_channel_comments", fake_comments)
+    # Creator builds an Uploads object, which calls get_uploads itself and then
+    # fetches the videos.list resources on construction — stub both.
+    monkeypatch.setattr(
+        "yt_api.creator.components.Uploads.Uploads.get_uploads", fake_uploads
+    )
+    monkeypatch.setattr(
+        "yt_api.creator.components.Uploads.Uploads.get_videos", lambda *a, **k: []
+    )
 
     return upload_calls, comment_calls
 
@@ -132,7 +139,7 @@ def test_to_dict_shape(monkeypatch: pytest.MonkeyPatch):
 
     assert set(result) == {"channel", "uploads", "comments"}
     assert result["channel"] == _channel("CH1")
-    assert result["uploads"] == creator.uploads
+    assert result["uploads"] == creator.uploads.to_dict()
     assert result["comments"] == {"relevance": [], "time": [{"n": 0}, {"n": 1}]}
 
 
@@ -190,7 +197,7 @@ def test_video_titles_skips_untitled_placeholder_entries(monkeypatch: pytest.Mon
 def test_video_titles_skips_entries_with_no_snippet(monkeypatch: pytest.MonkeyPatch):
     _patch_all(monkeypatch)
     monkeypatch.setattr(
-        "yt_api.creator.Creator.get_uploads",
+        "yt_api.creator.components.Uploads.Uploads.get_uploads",
         lambda *a, **k: [{"snippet": {"title": "kept"}}, {"id": "no-snippet"}],
     )
 
