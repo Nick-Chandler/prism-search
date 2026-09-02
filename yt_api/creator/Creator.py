@@ -1,7 +1,9 @@
 """A Creator object — one channel's metadata, uploads, and comments, collected on construction."""
 
+from collections.abc import Callable, Sequence
+
 from yt_api.creator.components.Uploads.Uploads import Uploads
-from yt_api.fetch.channels import get_channel_comments, get_channels
+from yt_api.fetch.channels import get_channels
 from yt_api.utils import write_json as write_json_file
 
 
@@ -33,14 +35,14 @@ class Creator:
     ``data/creator.json`` — each sub-fetcher runs with ``write_json=False``,
     so their own data files are left alone.
 
-    ``comments_rel`` and ``comments_rec`` are the number of comments to pull
-    with relevance and time (recency) ordering respectively. A count of 0
-    skips that request; the key is still present, holding an empty list.
-    ``comments_rel`` must currently be 0 — see TODO.md.
+    ``comments_per_video`` top-level comments are fetched per upload in
+    relevance order, for the uploads picked by ``comment_selector`` — a callable
+    taking the upload video-ID list and returning the subset to fetch for
+    (compose the ``components/Uploads/selectors.py`` helpers). With no selector
+    every upload is fetched; ``comments_per_video=0`` skips comment fetching.
 
-    Raises ValueError if neither/both of channel_id/handle are given, if
-    comments_rel is non-zero, or if the channel doesn't resolve.
-    Raises httpx.HTTPStatusError on a non-2xx response.
+    Raises ValueError if neither/both of channel_id/handle are given, or if the
+    channel doesn't resolve. Raises httpx.HTTPStatusError on a non-2xx response.
     """
 
     def __init__(
@@ -50,18 +52,13 @@ class Creator:
         channel_id: str | None = None,
         handle: str | None = None,
         num_uploads: int = 50,
-        comments_rel: int = 0,
-        comments_rec: int = 100,
+        comment_selector: Callable[[Sequence[str]], Sequence[str]] | None = None,
+        comments_per_video: int = 10,
         timeout: float = 10.0,
         write_json: bool = True,
     ) -> None:
         if (channel_id is None) == (handle is None):
             raise ValueError("pass exactly one of channel_id or handle")
-
-        if comments_rel:
-            raise ValueError(
-                "fetching comments by relevance appears to be broken; for now only time/recency ordering works, so pass comments_rec instead"
-            )
 
         channels = get_channels(
             api_key,
@@ -74,7 +71,7 @@ class Creator:
             raise ValueError(f"channel not found: {channel_id or handle}")
 
         channel = channels[0]
-        # Downstream calls need an ID — get_channel_comments doesn't take a handle.
+        # Downstream calls (Uploads) need an ID, not a handle.
         resolved_id = channel.get("id")
         if not isinstance(resolved_id, str):
             raise ValueError(f"channel {channel_id or handle} has no id")
@@ -89,20 +86,10 @@ class Creator:
             timeout=timeout,
         )
 
-        counts = {"relevance": comments_rel, "time": comments_rec}
-        self.comments = {
-            order: get_channel_comments(
-                resolved_id,
-                api_key,
-                num_comments=count,
-                order=order,
-                timeout=timeout,
-                write_json=False,
-            )
-            if count
-            else []
-            for order, count in counts.items()
-        }
+        if comments_per_video:
+            video_ids = self.uploads.video_ids
+            targets = comment_selector(video_ids) if comment_selector else video_ids
+            self.uploads.add_comments(targets, comments_per_video=comments_per_video)
 
         total_comments = sum(len(threads) for threads in self.comments.values())
         print(
@@ -111,6 +98,15 @@ class Creator:
 
         if write_json:
             write_json_file(self.to_dict(), "creator.json")
+
+    @property
+    def comments(self) -> dict[str, list[dict[str, object]]]:
+        """Per-video comment threads (``video_id -> threads``), held on the ``Uploads`` object.
+
+        Filled in ``__init__`` for the uploads ``comment_selector`` picked (all
+        of them with no selector); empty when ``comments_per_video=0``.
+        """
+        return self.uploads.comments
 
     @property
     def title(self) -> str:
@@ -149,7 +145,7 @@ class Creator:
         return self.uploads.titles
 
     def describe(self) -> None:
-        """Print the channel's metadata, first 10 video titles, and first 10 comments per order."""
+        """Print the channel's metadata, first 10 video titles, and a few comments per video."""
         print(f"\n{self!r}")
 
         print(f"\nid:          {self.id}")
@@ -165,19 +161,17 @@ class Creator:
         for title in self.video_titles[:10]:
             print(f"  - {title}")
 
-        for order, threads in self.comments.items():
-            print(f"\n{order} comments ({len(threads)}):")
-            for thread in threads[:10]:
+        print(f"\ncomments fetched for {len(self.comments)} videos:")
+        for video_id, threads in list(self.comments.items())[:5]:
+            print(f"  {video_id} ({len(threads)}):")
+            for thread in threads[:5]:
                 text = _str_field(thread, "snippet", "topLevelComment", "snippet", "textOriginal")
-                print(f"  - {text[:100]}")
+                print(f"    - {text[:100]}")
 
     def to_dict(self) -> dict[str, object]:
-        """The same shape get_creator returns, and what's written to creator.json."""
-        return {
-            "channel": self.channel,
-            "uploads": self.uploads.to_dict(),
-            "comments": self.comments,
-        }
+        """What's written to ``data/creator.json``: the channel resource plus
+        ``Uploads.to_dict()`` — whose ``comments`` key holds the per-video threads."""
+        return {"channel": self.channel, "uploads": self.uploads.to_dict()}
 
     def __repr__(self) -> str:
         total_comments = sum(len(threads) for threads in self.comments.values())
@@ -189,5 +183,12 @@ class Creator:
 
 if __name__ == "__main__":
     import os
+    from functools import partial
 
-    Creator(os.environ["YOUTUBE_API_KEY"], handle="@Agent00")
+    from yt_api.creator.components.Uploads.selectors import first_n
+
+    Creator(
+        os.environ["YOUTUBE_API_KEY"],
+        handle="@Agent00",
+        comment_selector=partial(first_n, n=5),
+    )

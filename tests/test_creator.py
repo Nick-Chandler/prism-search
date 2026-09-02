@@ -26,7 +26,7 @@ def _patch_all(
     channels: list[dict[str, object]] | None = None,
     upload_titles: list[str] | None = None,
 ) -> tuple[list[dict[str, object]], list[dict[str, object]]]:
-    """Patch the three composed fetchers. Returns the (uploads, comments) call logs."""
+    """Patch the fetchers Creator/Uploads call. Returns the (uploads, comments) call logs."""
     if channels is None:
         channels = [_channel("CH1")]
 
@@ -37,24 +37,32 @@ def _patch_all(
 
     def fake_uploads(api_key, *, channel_id=None, num_videos=100, **kwargs):
         upload_calls.append({"channel_id": channel_id, "num_videos": num_videos})
-        if upload_titles is not None:
-            return [{"snippet": {"title": t}} for t in upload_titles]
-        return [{"snippet": {"title": f"video {i}"}} for i in range(num_videos)]
-
-    def fake_comments(channel_id, api_key, *, num_comments=100, order="relevance", **kwargs):
-        comment_calls.append(
-            {"channel_id": channel_id, "num_comments": num_comments, "order": order}
+        titles = (
+            upload_titles
+            if upload_titles is not None
+            else [f"video {i}" for i in range(num_videos)]
         )
-        return [{"n": i} for i in range(num_comments)]
+        return [
+            {"contentDetails": {"videoId": f"v{i}"}, "snippet": {"title": t}}
+            for i, t in enumerate(titles)
+        ]
 
-    monkeypatch.setattr("yt_api.creator.Creator.get_channel_comments", fake_comments)
-    # Creator builds an Uploads object, which calls get_uploads itself and then
-    # fetches the videos.list resources on construction — stub both.
+    def fake_video_comments(video_id, api_key, *, num_comments=100, order="relevance", **kwargs):
+        comment_calls.append(
+            {"video_id": video_id, "num_comments": num_comments, "order": order}
+        )
+        return [{"vid": video_id, "n": i} for i in range(num_comments)]
+
+    # Uploads calls get_uploads itself, then get_videos for the resources; Creator
+    # drives per-video comments through Uploads.add_comments -> get_video_comments.
     monkeypatch.setattr(
         "yt_api.creator.components.Uploads.Uploads.get_uploads", fake_uploads
     )
     monkeypatch.setattr(
         "yt_api.creator.components.Uploads.Uploads.get_videos", lambda *a, **k: []
+    )
+    monkeypatch.setattr(
+        "yt_api.creator.components.Uploads.Uploads.get_video_comments", fake_video_comments
     )
 
     return upload_calls, comment_calls
@@ -70,21 +78,6 @@ def test_raises_when_both_channel_id_and_handle():
         Creator("fake-api-key", channel_id="CH1", handle="@x", write_json=False)
 
 
-def test_raises_when_comments_rel_is_non_zero():
-    # relevance ordering 400s on the channel-wide filter — see TODO.md
-    with pytest.raises(ValueError):
-        Creator("fake-api-key", channel_id="CH1", comments_rel=10, write_json=False)
-
-
-def test_comments_rel_guard_runs_before_any_fetching(monkeypatch: pytest.MonkeyPatch):
-    _, comment_calls = _patch_all(monkeypatch)
-
-    with pytest.raises(ValueError):
-        Creator("fake-api-key", channel_id="CH1", comments_rel=10, write_json=False)
-
-    assert comment_calls == []
-
-
 def test_raises_when_channel_not_found(monkeypatch: pytest.MonkeyPatch):
     monkeypatch.setattr("yt_api.creator.Creator.get_channels", lambda *a, **k: [])
 
@@ -95,32 +88,49 @@ def test_raises_when_channel_not_found(monkeypatch: pytest.MonkeyPatch):
 def test_handle_resolves_to_id_for_downstream_calls(monkeypatch: pytest.MonkeyPatch):
     upload_calls, comment_calls = _patch_all(monkeypatch)
 
-    creator = Creator("fake-api-key", handle="@one", write_json=False)
+    creator = Creator("fake-api-key", handle="@one", num_uploads=3, write_json=False)
 
     assert creator.id == "CH1"
     assert upload_calls[0]["channel_id"] == "CH1"
-    assert comment_calls[0]["channel_id"] == "CH1"
+    assert [c["video_id"] for c in comment_calls] == ["v0", "v1", "v2"]
 
 
-def test_defaults_make_one_recency_comment_call(monkeypatch: pytest.MonkeyPatch):
+def test_defaults_fetch_relevance_comments_for_every_upload(monkeypatch: pytest.MonkeyPatch):
     _, comment_calls = _patch_all(monkeypatch)
 
-    creator = Creator("fake-api-key", channel_id="CH1", write_json=False)
+    creator = Creator("fake-api-key", channel_id="CH1", num_uploads=4, write_json=False)
 
-    assert len(comment_calls) == 1
-    assert comment_calls[0]["order"] == "time"
-    assert comment_calls[0]["num_comments"] == 100
-    assert creator.comments["relevance"] == []
-    assert len(creator.comments["time"]) == 100
+    assert [c["video_id"] for c in comment_calls] == ["v0", "v1", "v2", "v3"]
+    assert all(c["order"] == "relevance" for c in comment_calls)
+    assert all(c["num_comments"] == 10 for c in comment_calls)
+    assert set(creator.comments) == {"v0", "v1", "v2", "v3"}
+    assert len(creator.comments["v0"]) == 10
 
 
-def test_zero_counts_skip_all_comment_calls(monkeypatch: pytest.MonkeyPatch):
+def test_comment_selector_narrows_which_uploads_are_fetched(monkeypatch: pytest.MonkeyPatch):
+    from yt_api.creator.components.Uploads.selectors import first_n
+
     _, comment_calls = _patch_all(monkeypatch)
 
-    creator = Creator("fake-api-key", channel_id="CH1", comments_rec=0, write_json=False)
+    creator = Creator(
+        "fake-api-key",
+        channel_id="CH1",
+        num_uploads=10,
+        comment_selector=lambda ids: first_n(ids, 3),
+        write_json=False,
+    )
+
+    assert [c["video_id"] for c in comment_calls] == ["v0", "v1", "v2"]
+    assert set(creator.comments) == {"v0", "v1", "v2"}
+
+
+def test_comments_per_video_zero_skips_fetching(monkeypatch: pytest.MonkeyPatch):
+    _, comment_calls = _patch_all(monkeypatch)
+
+    creator = Creator("fake-api-key", channel_id="CH1", comments_per_video=0, write_json=False)
 
     assert comment_calls == []
-    assert creator.comments == {"relevance": [], "time": []}
+    assert creator.comments == {}
 
 
 def test_num_uploads_forwarded_as_num_videos(monkeypatch: pytest.MonkeyPatch):
@@ -134,13 +144,16 @@ def test_num_uploads_forwarded_as_num_videos(monkeypatch: pytest.MonkeyPatch):
 def test_to_dict_shape(monkeypatch: pytest.MonkeyPatch):
     _patch_all(monkeypatch)
 
-    creator = Creator("fake-api-key", channel_id="CH1", num_uploads=3, comments_rec=2, write_json=False)
+    creator = Creator(
+        "fake-api-key", channel_id="CH1", num_uploads=3, comments_per_video=2, write_json=False
+    )
     result = creator.to_dict()
 
-    assert set(result) == {"channel", "uploads", "comments"}
+    assert set(result) == {"channel", "uploads"}
     assert result["channel"] == _channel("CH1")
     assert result["uploads"] == creator.uploads.to_dict()
-    assert result["comments"] == {"relevance": [], "time": [{"n": 0}, {"n": 1}]}
+    # per-video comment threads live under uploads now
+    assert set(result["uploads"]["comments"]) == {"v0", "v1", "v2"}
 
 
 def test_accessors_read_channel_snippet(monkeypatch: pytest.MonkeyPatch):
@@ -209,6 +222,9 @@ def test_video_titles_skips_entries_with_no_snippet(monkeypatch: pytest.MonkeyPa
 def test_repr(monkeypatch: pytest.MonkeyPatch):
     _patch_all(monkeypatch)
 
-    creator = Creator("fake-api-key", channel_id="CH1", num_uploads=3, comments_rec=2, write_json=False)
+    creator = Creator(
+        "fake-api-key", channel_id="CH1", num_uploads=3, comments_per_video=2, write_json=False
+    )
 
-    assert repr(creator) == "Creator(id='CH1', title='CH1 title', uploads=3, comments=2)"
+    # 3 uploads x 2 comments each
+    assert repr(creator) == "Creator(id='CH1', title='CH1 title', uploads=3, comments=6)"

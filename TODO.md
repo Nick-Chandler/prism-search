@@ -14,9 +14,11 @@ Google doesn't document this — the [docs](https://developers.google.com/youtub
 list `relevance` as a valid `order` with no caveat, and the `processingFailure` error text
 points at "the request body", which a GET doesn't have.
 
-Because of this, `get_creator` currently **raises** if `comments_rel` is non-zero, and defaults
-it to 0. The `comments_rel` kwarg is kept so the split survives; drop the guard and restore a
-sensible default if Google ever fixes it.
+Because of this, `get_creator` (`deprecated/creator.py`) currently **raises** if `comments_rel` is
+non-zero, and defaults it to 0. Drop the guard and restore a sensible default if Google ever fixes
+it. `Creator` has already moved off the channel-wide filter entirely — it fetches comments per
+video via `Uploads.add_comments` (`get_video_comments`, where `order=relevance` works), so it has
+no `comments_rel` / `comments_rec` kwargs.
 
 Related: `get_channel_comments` in `yt_api/fetch/channels.py` still defaults to
 `order="relevance"`, which means its own default path 400s — so `scripts/test.py` is broken
@@ -29,14 +31,13 @@ where `order=relevance` genuinely works.
 ## `deprecated/creator.py` and `Creator.py` duplicate the same fetching logic
 
 `get_creator` (`yt_api/creator/deprecated/creator.py`) and `Creator.__init__`
-(`yt_api/creator/Creator.py`) are parallel implementations of the same collection — neither
-calls the other. Any change to the validation guards, the kwarg defaults, or the fetch sequence
-has to be made in **both** files, and both have their own test file.
+(`yt_api/creator/Creator.py`) started as parallel implementations of the same collection — neither
+calls the other. They have since **diverged** (uploads object, per-video comments, `to_dict()`
+shape — see `yt_api/creator/CLAUDE.md`); only the channel-resolution guards are still meant to
+match, and those must be changed in **both** files, each with its own test file.
 
-The `comments_rel` guard below is the live example: it exists twice, with the same message.
-
-Decide eventually whether to retire one (most likely `deprecated/creator.py`, with `get_creator` becoming
-`Creator(...).to_dict()`) or keep them genuinely independent.
+Decide whether to retire one (most likely `deprecated/creator.py`) now that keeping them in sync
+is mostly moot, or finish pulling them apart.
 
 ## Avoid the redundant channel lookup in `get_creator`
 
