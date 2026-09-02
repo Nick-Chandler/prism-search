@@ -21,7 +21,8 @@ Kept out of `yt_api/` on purpose:
 | `schema.sql` | The two tables. Auto-run **once**, on the container's first init (see below). |
 | `docker-compose.yml` | A `postgres:17` container, `prism-db`, on host port `5432`, data in the `prism-pgdata` named volume. |
 | `save.py` | `save_creator(conn, creator)` — upsert a `Creator` + its uploads. `python -m prism_db.save` for a live smoke test. |
-| `scripts/` | Manual dev scripts, run against the real API + live DB. `save_example.py` and `delete_example.py` write / remove one example creator (`_example.py` holds the shared handle). `python -m prism_db.scripts.<name>`. |
+| `retrieve.py` | Read helpers taking an open `psycopg.Connection`: `creator_count(conn)`, `video_count(conn)` — row counts for `creators` / `videos`. |
+| `scripts/` | Manual dev scripts, run against the real API + live DB. `save_example.py` and `delete_example.py` write / remove one example creator (`_example.py` holds the shared handle). `counts.py` prints the `creators` / `videos` row counts (no API key needed). `python -m prism_db.scripts.<name>`. |
 
 No `__init__.py` — `prism_db` is a namespace package like `yt_api`. Run modules with `-m` from the
 **project root** (`python -m prism_db.save`); a bare `python prism_db/save.py` fails to resolve the
