@@ -25,3 +25,8 @@ Thumbs.db
 
 # Data
 data/
+call_stacks/
+top-youtube-channels.csv
+
+# Personal
+TASKS.md

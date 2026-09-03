@@ -1,8 +1,9 @@
 -- Schema for storing collected Creator data (see Creator.py / Uploads.py).
 --
--- Two tables: one row per channel, one row per upload. Comments are stored as a
--- text[] of comment bodies on the video row (text only, no comment metadata),
--- not as their own table.
+-- Three tables: one row per channel, one row per upload, and channel_raw
+-- holding the full channels.list resource per channel as raw JSON. Comments are
+-- stored as a text[] of comment bodies on the video row (text only, no comment
+-- metadata), not as their own table.
 
 create table if not exists creators (
     channel_id       text primary key,          -- YouTube channel id ("UC...")
@@ -30,3 +31,10 @@ create table if not exists videos (
 );
 
 create index if not exists videos_channel_id_idx on videos (channel_id);
+
+-- The full channels.list resource, stored verbatim — the superset of the
+-- flattened columns in `creators` above. ~3.5 KB of JSON per channel.
+create table if not exists channel_raw (
+    channel_id text primary key,
+    metadata   jsonb
+);

@@ -35,6 +35,10 @@ class Creator:
     ``data/creator.json`` — each sub-fetcher runs with ``write_json=False``,
     so their own data files are left alone.
 
+    Pass ``channel_metadata`` (a ``channels.list`` resource) to skip the
+    ``get_channels`` fetch and use it verbatim; its ``id`` stands in for
+    ``channel_id`` / ``handle``.
+
     ``comments_per_video`` top-level comments are fetched per upload in
     relevance order, for the uploads picked by ``comment_selector`` — a callable
     taking the upload video-ID list and returning the subset to fetch for
@@ -51,26 +55,31 @@ class Creator:
         *,
         channel_id: str | None = None,
         handle: str | None = None,
+        channel_metadata: dict[str, object] | None = None,
         num_uploads: int = 50,
         comment_selector: Callable[[Sequence[str]], Sequence[str]] | None = None,
         comments_per_video: int = 10,
         timeout: float = 10.0,
         write_json: bool = True,
     ) -> None:
-        if (channel_id is None) == (handle is None):
+        # channel_metadata is a channels.list resource passed in to skip the
+        # fetch below; its id is validated further down, so it bypasses the guard.
+        if channel_metadata is None and (channel_id is None) == (handle is None):
             raise ValueError("pass exactly one of channel_id or handle")
 
-        channels = get_channels(
-            api_key,
-            channel_ids=[channel_id] if channel_id is not None else None,
-            handles=[handle] if handle is not None else None,
-            timeout=timeout,
-            write_json=False,
-        )
-        if not channels:
-            raise ValueError(f"channel not found: {channel_id or handle}")
-
-        channel = channels[0]
+        if channel_metadata is not None:
+            channel = channel_metadata
+        else:
+            channels = get_channels(
+                api_key,
+                channel_ids=[channel_id] if channel_id is not None else None,
+                handles=[handle] if handle is not None else None,
+                timeout=timeout,
+                write_json=False,
+            )
+            if not channels:
+                raise ValueError(f"channel not found: {channel_id or handle}")
+            channel = channels[0]
         # Downstream calls (Uploads) need an ID, not a handle.
         resolved_id = channel.get("id")
         if not isinstance(resolved_id, str):
