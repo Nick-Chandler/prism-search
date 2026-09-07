@@ -15,7 +15,6 @@ PARTS = (
     "status",
     "statistics",
     "topicDetails",
-    "localizations",
 )
 
 # commentThreads.list: top-level comments only — no `replies` part.
