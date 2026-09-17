@@ -20,7 +20,7 @@ if isinstance(sys.stdout, io.TextIOWrapper):
     sys.stdout.reconfigure(encoding="utf-8")
 
 API_KEY = os.environ["YOUTUBE_API_KEY"]
-HANDLE = "@Agent00"
+HANDLE = "@MrBeast"
 
 creator = Creator(
     API_KEY,
